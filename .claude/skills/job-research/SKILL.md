@@ -18,6 +18,25 @@ checked against the criteria before it is reported.
 | `docs/rules.md` | mono's standing rules: LinkedIn only through the signed-in Chrome extension, per-track fetch budget, Google Sheet updates and staging, application drafting. Read it every run. |
 | `docs/company-sources.md` | Where to find companies (funding, hiring, growth and tech sources), domain-based de-duplication, and the ranking signals used within the criteria's order. |
 
+## Search Execution Protocol (STRICT, mono 2026-12-03)
+
+Every run follows the Search Execution Protocol at the top of `docs/rules.md`, verbatim,
+with the mechanics in its section 2a:
+
+| Requirement | In practice |
+|---|---|
+| Predefined sources | Each track's source list is mandatory; search each source on its own. |
+| Multiple queries | Run every query group from `docs/rules.md` section 2a on every source. |
+| Pagination | Read further result pages until listings fall outside the freshness window. |
+| Original postings, dates | Open the employer or ATS page; dates come from it, never from a snippet. |
+| Dedup | Across sources in the run, and against the ledger. |
+| Never stop early | A few hits do not end a source; only covering it does. |
+| Search log | One `Search Log` Sheet row per source per track per run, with real counts and a reason for any source not `complete`. No markdown log file. |
+| Final report | The run summary opens with coverage %, sources checked, sources not checked and why, listings discovered, verified qualifying listings, and limitations. |
+
+Never call a run comprehensive below 100% coverage, and never invent a query, a page
+count or a verification. Fewer results is acceptable; incomplete reported as complete is not.
+
 ## Preflight: the web must be readable
 
 Run one page fetch (any official careers page) before starting. Search results alone
@@ -128,8 +147,9 @@ twice, so every run works against a persistent ledger.
    lead, with today's date as first seen. Update `Last seen` on repeats that were
    encountered again. Re-read the file about ten seconds after writing to confirm it
    landed.
-7. **Update the Google Sheet** (no markdown report file; see `docs/rules.md`), then post a short
-   summary to mono: the top new results as a table, the count of excluded leads by
+7. **Update the Google Sheet** (no markdown report file; see `docs/rules.md`), including the
+   `Search Log` rows for every assigned source, then post a short summary to mono that opens
+   with the coverage report (`docs/rules.md` section 2a), then the top new results as a table, the count of excluded leads by
    reason, and open questions.
 
 The ledger holds facts mono has already seen, so it is safe to read; it is never a

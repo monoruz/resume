@@ -39,6 +39,64 @@
 > entity is confirmed by step 2 can be applied to. The 10-27 batch skipped this check
 > (ElevenLabs, Stream, both Supabase roles).
 
+> ## STRICT RULE: Search Execution Protocol (mono, 2026-12-03)
+>
+> Text as given by mono, verbatim:
+>
+> **Search Execution Protocol**
+> You must follow a measurable and auditable research process.
+>
+> **Search requirements**
+>
+> 1. Maintain a predefined list of target websites and sources.
+> 2. Search every source individually where possible.
+> 3. Use multiple search queries with different keyword combinations.
+> 4. Explore pagination and additional result pages.
+> 5. Open original job postings rather than relying solely on search snippets or aggregators.
+> 6. Verify publication or update dates using the original source.
+> 7. Deduplicate results across sources.
+> 8. Never stop searching simply because you have found a few relevant results.
+>
+> **Mandatory search log**
+> Maintain a structured log containing:
+>
+> * Source name and URL
+> * Search queries executed
+> * Number of result pages inspected
+> * Number of listings discovered
+> * Number of listings verified
+> * Search completion status
+> * Reason for any skipped source
+>
+> **Completion criteria**
+> The research is complete only when:
+>
+> * Every mandatory source has been checked.
+> * All required query groups have been executed.
+> * Pagination has been explored where available.
+> * All discovered candidates have been evaluated.
+> * Every incomplete source or failed search is explicitly reported.
+>
+> **Final report**
+> Report separately:
+>
+> 1. Search coverage percentage.
+> 2. Sources successfully checked.
+> 3. Sources not checked and reasons.
+> 4. Total listings discovered.
+> 5. Verified qualifying listings.
+> 6. Search limitations and unresolved gaps.
+>
+> Never claim comprehensive research if the required coverage criteria have not been met.
+> Never invent search operations, page counts, or verification evidence.
+> Finding fewer results is acceptable. Reporting incomplete research as complete is not.
+>
+> **How runs apply it** (details in section 2a): the predefined source list and query
+> groups are the track source lists in section 2a; the search log is kept in the Google
+> Sheet tab `Search Log` (one row per source per run), not in a markdown file, because
+> daily `.md` report files are banned (section 4); the final report is the coverage block
+> at the top of the run's summary message. Discovery stays AI web research only (section 2).
+
 Rules mono has given during the job search that were not yet written down in this repo.
 They carry the same authority as `docs/job-search-criteria.md`; where a rule here and a
 default procedure differ, the rule wins.
@@ -75,10 +133,60 @@ default procedure differ, the rule wins.
   user `whoishiring`) was the best source in early November. Read it through the
   hn.algolia.com search API, for example `tags=comment,story_<id>&query=visa`.
 
+## 2a. Search log and coverage report (Search Execution Protocol)
+
+Every search run (scheduled or ad hoc) follows the STRICT Search Execution Protocol at the
+top of this file. This section says where each part of it lives.
+
+| Protocol part | Where it lives |
+|---|---|
+| Predefined source list | The per-track source lists in the scheduled routine's prompt (R1 general remote, R2 crypto/fintech, R3 AI/LLM and Asia time zones, B1 Europe/UK relocation, B2 Gulf/Asia/Caucasus/Cyprus relocation, C outreach) plus the sources in `docs/company-sources.md`. Every listed source is **mandatory** for its track unless the routine marks it skippable with a date. |
+| Query groups | For each source, at least these keyword groups: (1) backend / Python, (2) platform / SRE / DevOps / cloud infrastructure, (3) AI/LLM / MLOps / data engineer, (4) the track's qualifier (remote worldwide or EMEA, visa sponsorship or relocation, crypto or stablecoin pay, funding or expansion signal for C). A source's search is complete only when every group has run on it. |
+| Pagination | Read result pages until results fall outside the freshness window or the source runs out; record how many pages were read. "First page only" counts as incomplete unless the source has one page. |
+| Verification | Open the original posting (employer page or ATS) for every candidate; the date, region and entity come from that page, never from a snippet or aggregator. |
+| Deduplication | Across sources within the run, and against the seen-jobs ledger. |
+| Search log | Google Sheet tab **`Search Log`**, one row per source per track per run (columns below). Written during the run, not reconstructed afterwards. |
+| Final report | The coverage block at the top of the run's summary message (template below). |
+
+### `Search Log` tab columns
+
+| Column | Content |
+|---|---|
+| A Run date | `'2026-12-04` (apostrophe-prefixed) |
+| B Wave | 1, 2, 3 … |
+| C Track | R1 / R2 / R3 / B1 / B2 / C / LinkedIn |
+| D Source | Name |
+| E Source URL | Board or search URL used |
+| F Queries executed | Every query string, separated by ` ; ` |
+| G Result pages inspected | Count actually read |
+| H Listings discovered | Candidates seen (before dedup and filters) |
+| I Listings verified | Candidates opened on the original source |
+| J Qualifying | Leads that passed every rule |
+| K Status | `complete` / `partial` / `not checked` / `failed` |
+| L Skip or failure reason | Required when K is not `complete` (for example: page budget, robots-blocked, login wall, site down, marked skippable until a date) |
+| M Notes | Optional |
+
+Every count is what the run actually did. A source that was not searched gets a row with
+status `not checked` and its reason; it is never left out and never given invented counts.
+
+### Coverage report (top of the run summary)
+
+| Line | How it is computed |
+|---|---|
+| Search coverage % | mandatory sources with status `complete` ÷ all mandatory sources, from the `Search Log` rows of this run (all waves) |
+| Sources checked | list or count of `complete` rows |
+| Sources not checked | each `not checked` / `partial` / `failed` source with its reason |
+| Total listings discovered | sum of column H |
+| Verified qualifying listings | sum of column J, matching the Jobs rows marked proposed |
+| Limitations and gaps | page budget, blocked sites, Mac offline, unverified entities, anything still open |
+
+A run whose coverage is below 100% says "incomplete" in this block and schedules another
+wave for the missing sources (routine step 0); it never calls itself comprehensive.
+
 ## 3. Daily scheduled search
 
-A scheduled task runs every day at 08:43 Asia/Tehran and posts into the
-"Daily job opportunity search" thread. Its steps, in order:
+A scheduled task runs every three days at 04:00 Asia/Tehran (mono, 2026-11-23) and posts
+into the "Daily job opportunity search" thread. Its steps, in order:
 
 | Step | What it does |
 |---|---|
@@ -86,11 +194,12 @@ A scheduled task runs every day at 08:43 Asia/Tehran and posts into the
 | 1 | Read the seen-jobs ledger first; never re-propose a key or URL in it (see the skill's "Daily run and de-duplication"). |
 | 2 | Run tracks A (remote), B (sponsored relocation), C (outreach) in parallel. **Each track gets at most 30 page fetches** (the fetch budget is about 100 pages/hour shared by the whole session) and starts by resolving the previous day's `unverified` rows for its track. |
 | 2b | LinkedIn leads through the Chrome extension only (section 2). |
+| 2c | **Search log (STRICT, 2026-12-03).** Every track writes one `Search Log` row per source it was assigned (section 2a), including sources it did not reach, with real counts and a reason for anything not `complete`. Missing sources go into the next wave. |
 | 3 | Profile every proposed company (size, hiring activity, headcount growth, growth status, funding and budget, leadership changes, HQ and entity, reputation, comments). Each figure has a link and date, otherwise "not found". |
 | 4 | **No markdown report file (mono, 2026-11-09).** Do not write `job-scan/reports/<date>.md`; record every result in the Google Sheet instead (step 4b). Still append to the seen-jobs ledger, which is the dedup source. Nothing from a run is committed to this repo. |
 | 4b | Update the Google Sheet with every new, excluded and unverified lead, company and application (section 4). Only when no Sheets access exists in the session, stage the rows for import instead. |
 | 5 | Apply to every new qualifying A/B vacancy, and email every new qualifying C outreach company, automatically, in this same run, as soon as it is found (section 5). Never wait for mono to write; if the Mac session is parked, send a Telegram message at once. Hand off only with a stated reason, sent by Telegram. |
-| 6 | Post one short, table-first summary (no file attached): top results per group, short company table, excluded count by reason, applications drafted and what each needs from mono, whether the Sheet was updated or rows staged, whether LinkedIn was checked, open questions. One line if nothing new qualifies. |
+| 6 | Post one short, table-first summary (no file attached), **opening with the coverage report from section 2a** (coverage %, sources checked, sources not checked and reasons, listings discovered, verified qualifying listings, limitations); then top results per group, short company table, excluded count by reason, applications drafted and what each needs from mono, whether the Sheet was updated or rows staged, whether LinkedIn was checked, open questions. One line if nothing new qualifies. |
 
 ## 4. Google Sheet job tracker
 
@@ -114,6 +223,7 @@ the same session, before moving on to the next form.
 | Jobs | Job ID (`J0001`…), Company ID, Company *(formula)*, Role, Track (A Remote / B Relocation / C Outreach), Status (proposed / excluded / unverified), Label, Fit, First seen, Last seen, Posted, Location, Type, Pay, Visa sponsorship, Iran work, Payment route, Hiring entity, Language, Outreach angle, Listing URL, Ledger note, Daily reports, Application IDs, Ledger key: **25 columns** |
 | Companies | Company ID (= website domain, same as the ledger key domain), Company, Website, three count columns *(formula)*, then Size, Hiring activity, Headcount growth, Growth status, Funding and budget, Leadership changes, HQ and entity, Reputation, Comments, First profiled, Last profiled |
 | Applications | Application ID (`APP001`…), Company ID, Company *(formula)*, Job ID, Role, ledger #, Status, Notes |
+| Search Log | One row per source per track per run: run date, wave, track, source, URL, queries, pages inspected, listings discovered, verified, qualifying, status, skip reason, notes (section 2a) |
 | About | Legend |
 
 ### Writing rules
