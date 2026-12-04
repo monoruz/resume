@@ -190,6 +190,23 @@ status `not checked` and its reason; it is never left out and never given invent
 A run whose coverage is below 100% says "incomplete" in this block and schedules another
 wave for the missing sources (routine step 0); it never calls itself comprehensive.
 
+## 2b. Token-saving run design (mono, 2026-12-04)
+
+mono approved these changes to cut the token cost of every run. They change how the
+search is organised, not what it must cover: the Search Execution Protocol (top of this
+file, section 2a) and the exhaustive-search rule still apply in full.
+
+| Change | Rule |
+|---|---|
+| Run card | A run reads only `/mnt/project-files/job-scan/run-card.md` (one page), `handoff.md` and `sources.md` at the start. This file, the criteria and `master.yaml` are grepped for a specific case, never read whole. The run card summarises the rules; this file stays the full text. |
+| Handoff | The last step of every run rewrites `job-scan/handoff.md` (under 40 lines): run number, tiers due next, next Job/APP IDs, open applications waiting on mono, unverified leads and partly checked sources to resolve first. The next run starts from it instead of the thread history. |
+| Thin dispatcher | The scheduled task fires into one persistent session (so results still post in the thread). That session only reads the three files, launches subagents, writes the Sheet, applies and reports; it never loads search pages or large files itself. |
+| Source tiers | `job-scan/sources.md`: tier 1 every run; tier 2 split 2a/2b, alternating; tier 3 split 3a/3b/3c by run number mod 3. Every source stays mandatory; one full cycle is 6 runs. |
+| Coverage | The coverage report names the tiers due, gives due sources complete / due (%), and the cycle coverage (distinct sources complete in the current 6-run cycle / all mandatory sources). A source that was not due is never counted as checked. Below 100% the run is "incomplete". Due sources left partial go into the next wave or the handoff. |
+| Source-group subagents | One subagent per source group (2-6 sources), built from `track-prompts/base.txt` plus `track-prompts/tracks/<track>.txt`; it returns only proposed rows in full, one line per excluded or unverified lead, and the Search Log lines. The 69 old per-day prompt files are in `track-prompts/archive/`. |
+| Mac-only sites | 18 sites that failed from the cloud on 2026-12-04 (blocked, robots or JavaScript-only; list in `sources.md`) are never fetched from the cloud. The Mac Chrome session checks them with LinkedIn; when the Mac is offline they are logged "not checked (Mac-only, Mac offline)". |
+| Memory | Project history (Iran track, old interviews, PR states) moved to an archive memory file; no rule was removed. |
+
 ## 3. Daily scheduled search
 
 A scheduled task runs every three days at 04:00 Asia/Tehran (mono, 2026-11-23) and posts
@@ -197,16 +214,16 @@ into the "Daily job opportunity search" thread. Its steps, in order:
 
 | Step | What it does |
 |---|---|
-| 0 | Pull `main`; re-read the job-research skill, `docs/job-search-criteria.md` (with addendum), `docs/company-sources.md`, `data/master.yaml`, and this file. Run date = today, 7-day freshness cut-off. |
+| 0 | Pull `main`; read `job-scan/run-card.md`, `handoff.md` and `sources.md` only (section 2b); grep the skill, `docs/job-search-criteria.md`, `data/master.yaml` and this file for specific cases. Run date = today, 7-day freshness cut-off. |
 | 1 | **Dedup against the Google Sheet, not a file (mono, 2026-12-04).** Check candidate keys and URLs in the Sheet's `Dedup` tab (section 4a); never re-propose a match. Never read `seen-jobs.md` or the whole Jobs tab. |
-| 2 | Run tracks A (remote), B (sponsored relocation), C (outreach) in parallel. **Each track gets at most 30 page fetches** (the fetch budget is about 100 pages/hour shared by the whole session) and starts by resolving the previous day's `unverified` rows for its track. |
+| 2 | Run the sources due this run (tiers in `sources.md`, section 2b) as source-group subagents in waves, **at most 30 page fetches each** (the fetch budget is about 100 pages/hour shared by the whole session), starting with the handoff's unverified leads and partly checked sources. Mac-only sites go to the Mac session. |
 | 2b | LinkedIn leads through the Chrome extension only (section 2). |
 | 2c | **Search log (STRICT, 2026-12-03).** Every track writes one `Search Log` row per source it was assigned (section 2a), including sources it did not reach, with real counts and a reason for anything not `complete`. Missing sources go into the next wave. |
 | 3 | Profile every proposed company (size, hiring activity, headcount growth, growth status, funding and budget, leadership changes, HQ and entity, reputation, comments). Each figure has a link and date, otherwise "not found". |
 | 4 | **No markdown report file (mono, 2026-11-09).** Do not write `job-scan/reports/<date>.md`; record every result in the Google Sheet instead (step 4b). Every new Jobs row carries its Ledger key in column Y, which is the dedup source (section 4a). Nothing from a run is committed to this repo. |
 | 4b | Update the Google Sheet with every new, excluded and unverified lead, company and application (section 4). Only when no Sheets access exists in the session, stage the rows for import instead. |
 | 5 | Apply to every new qualifying A/B vacancy, and email every new qualifying C outreach company, automatically, in this same run, as soon as it is found (section 5). Never wait for mono to write; if the Mac session is parked, send a Telegram message at once. Hand off only with a stated reason, sent by Telegram. |
-| 6 | Post one short, table-first summary (no file attached), **opening with the coverage report from section 2a** (coverage %, sources checked, sources not checked and reasons, listings discovered, verified qualifying listings, limitations); then top results per group, short company table, excluded count by reason, applications drafted and what each needs from mono, whether the Sheet was updated or rows staged, whether LinkedIn was checked, open questions. One line if nothing new qualifies. |
+| 6 | Rewrite `job-scan/handoff.md`, then post one short, table-first summary (no file attached), **opening with the coverage report from section 2a** (coverage %, sources checked, sources not checked and reasons, listings discovered, verified qualifying listings, limitations); then top results per group, short company table, excluded count by reason, applications drafted and what each needs from mono, whether the Sheet was updated or rows staged, whether LinkedIn was checked, open questions. One line if nothing new qualifies. |
 
 ## 4. Google Sheet job tracker
 
