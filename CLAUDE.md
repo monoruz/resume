@@ -333,8 +333,8 @@ is the truthful location (Tehran, Iran), stated plainly and without commentary.
   sources) and the signals for ranking them; exclusions include Iranian companies
 - `.claude/skills/job-research/SKILL.md` — the job-search procedure: AI-led web research on
   vacancies and companies, verified against the criteria file; reports go to
-  `research/<date>/report.md`; the daily scheduled run keeps a seen-jobs ledger in the
-  project files so no job is proposed twice
+  `research/<date>/report.md`; the scheduled run dedups against the Google Sheet's Ledger key
+  column through its `Dedup` tab so no job is proposed twice
 - `jobs/<slug>/` — one directory per application
 - `out/` — scratch renders (gitignored)
 

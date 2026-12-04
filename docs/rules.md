@@ -39,6 +39,13 @@
 > entity is confirmed by step 2 can be applied to. The 10-27 batch skipped this check
 > (ElevenLabs, Stream, both Supabase roles).
 
+> ## RULE: dedup in the Google Sheet, never in seen-jobs.md (mono, 2026-12-04)
+>
+> To cut token use, job-search runs no longer read the 410 KB `seen-jobs.md` ledger or
+> write `seen-backup` copies. The Jobs tab's **Ledger key** column (Y, `domain | role`) is
+> the dedup source, and lookups go through the `Dedup` tab so that only the answers are
+> read, never the whole Jobs tab. Details in section 4a.
+
 > ## STRICT RULE: Search Execution Protocol (mono, 2026-12-03)
 >
 > Text as given by mono, verbatim:
@@ -144,7 +151,7 @@ top of this file. This section says where each part of it lives.
 | Query groups | For each source, at least these keyword groups: (1) backend / Python, (2) platform / SRE / DevOps / cloud infrastructure, (3) AI/LLM / MLOps / data engineer, (4) the track's qualifier (remote worldwide or EMEA, visa sponsorship or relocation, crypto or stablecoin pay, funding or expansion signal for C). A source's search is complete only when every group has run on it. |
 | Pagination | Read result pages until results fall outside the freshness window or the source runs out; record how many pages were read. "First page only" counts as incomplete unless the source has one page. |
 | Verification | Open the original posting (employer page or ATS) for every candidate; the date, region and entity come from that page, never from a snippet or aggregator. |
-| Deduplication | Across sources within the run, and against the seen-jobs ledger. |
+| Deduplication | Across sources within the run, and against the Sheet's `Dedup` tab (section 4a). |
 | Search log | Google Sheet tab **`Search Log`**, one row per source per track per run (columns below). Written during the run, not reconstructed afterwards. |
 | Final report | The coverage block at the top of the run's summary message (template below). |
 
@@ -191,12 +198,12 @@ into the "Daily job opportunity search" thread. Its steps, in order:
 | Step | What it does |
 |---|---|
 | 0 | Pull `main`; re-read the job-research skill, `docs/job-search-criteria.md` (with addendum), `docs/company-sources.md`, `data/master.yaml`, and this file. Run date = today, 7-day freshness cut-off. |
-| 1 | Read the seen-jobs ledger first; never re-propose a key or URL in it (see the skill's "Daily run and de-duplication"). |
+| 1 | **Dedup against the Google Sheet, not a file (mono, 2026-12-04).** Check candidate keys and URLs in the Sheet's `Dedup` tab (section 4a); never re-propose a match. Never read `seen-jobs.md` or the whole Jobs tab. |
 | 2 | Run tracks A (remote), B (sponsored relocation), C (outreach) in parallel. **Each track gets at most 30 page fetches** (the fetch budget is about 100 pages/hour shared by the whole session) and starts by resolving the previous day's `unverified` rows for its track. |
 | 2b | LinkedIn leads through the Chrome extension only (section 2). |
 | 2c | **Search log (STRICT, 2026-12-03).** Every track writes one `Search Log` row per source it was assigned (section 2a), including sources it did not reach, with real counts and a reason for anything not `complete`. Missing sources go into the next wave. |
 | 3 | Profile every proposed company (size, hiring activity, headcount growth, growth status, funding and budget, leadership changes, HQ and entity, reputation, comments). Each figure has a link and date, otherwise "not found". |
-| 4 | **No markdown report file (mono, 2026-11-09).** Do not write `job-scan/reports/<date>.md`; record every result in the Google Sheet instead (step 4b). Still append to the seen-jobs ledger, which is the dedup source. Nothing from a run is committed to this repo. |
+| 4 | **No markdown report file (mono, 2026-11-09).** Do not write `job-scan/reports/<date>.md`; record every result in the Google Sheet instead (step 4b). Every new Jobs row carries its Ledger key in column Y, which is the dedup source (section 4a). Nothing from a run is committed to this repo. |
 | 4b | Update the Google Sheet with every new, excluded and unverified lead, company and application (section 4). Only when no Sheets access exists in the session, stage the rows for import instead. |
 | 5 | Apply to every new qualifying A/B vacancy, and email every new qualifying C outreach company, automatically, in this same run, as soon as it is found (section 5). Never wait for mono to write; if the Mac session is parked, send a Telegram message at once. Hand off only with a stated reason, sent by Telegram. |
 | 6 | Post one short, table-first summary (no file attached), **opening with the coverage report from section 2a** (coverage %, sources checked, sources not checked and reasons, listings discovered, verified qualifying listings, limitations); then top results per group, short company table, excluded count by reason, applications drafted and what each needs from mono, whether the Sheet was updated or rows staged, whether LinkedIn was checked, open questions. One line if nothing new qualifies. |
@@ -208,8 +215,8 @@ Runs no longer write markdown report files; the Sheet is the only record of resu
 
 **Rule (mono, 2026-11-04): "from now on please update all datas on google sheet".**
 The Google Sheet "Job Search Tracker" in mono's Drive is the source of truth for every
-job lead, company profile and application status. The markdown ledgers and
-`job-tracker.xlsx` in the project files are backups and the dedup source only.
+job lead, company profile and application status. `job-tracker.xlsx` in the project files is a backup only. The seen-jobs ledger was
+archived on 2026-12-04; dedup now runs in the Sheet (section 4a).
 
 **Rule (mono, 2026-11-07): update the Sheet right after every successful application.**
 As soon as a submission is confirmed, add or update its row in the Applications tab
@@ -272,6 +279,20 @@ that has the Sheets connector imports them.
 | Jobs to update | Last seen / Status changes, keyed by Ledger key |
 | Applications to append | Next Application IDs |
 
+
+### 4a. Deduplication in the Sheet (mono, 2026-12-04)
+
+| Item | Rule |
+|---|---|
+| Source of truth | Jobs!Y "Ledger key" (`domain \| role`, lowercase). Every row has one (backfilled 2026-12-04, J0956-J1748; 7 ledger-only leads added as J2154-J2160). |
+| Lookup | Write candidate keys to `Dedup!A` and listing URLs to `Dedup!B` with `update_values`, read only `Dedup!C:E`, then clear `A:B` with `batch_clear_values`. |
+| Columns | C = key match, D = URL match (`new`, or the Job ID and status); E = existing Jobs rows for the same company, to catch re-listings under another title or city. C:E are formulas: never write them. |
+| Row blocks | R1 2-51, R2 52-101, R3 102-151, B1 152-201, B2 202-251, C 252-301, Mac/LinkedIn 302-351, ad hoc 352-400, so parallel tracks never overwrite each other. More than 50 candidates: check in batches. |
+| Writing | Every new Jobs row gets its Ledger key in column Y in the same append, or the next run will not see it. |
+| Never | Read `seen-jobs.md`, read the whole Jobs tab for dedup, or write `seen-backup` files. |
+| Fallback | Only when the Sheets tools are missing: `grep -iF` (never a full read) on `/mnt/project-files/job-scan/archive/seen-jobs-2026-12-04.md`, and report that leads after 12-04 could not be checked. |
+| Jobs filter | Jobs has a basic filter. A `copyPaste` into Jobs skips filtered rows and shifts data; write with `update_values` / `append_values` only. |
+
 ## 5. Applications
 
 | Rule | Since |
@@ -281,7 +302,7 @@ that has the Sheets connector imports them.
 | **Apply as soon as the job is found (mono, 2026-11-08).** A qualifying A or B vacancy is applied to in the same run that finds it. It is never held until mono writes in a thread. If the application has to wait (for example the session on mono's Mac is parked or offline), send mono a Telegram message right away with the job, the link and what it is waiting on. | 2026-11-08 |
 | **Hand off to mono only for a captcha or reCAPTCHA, or a login wall that needs mono's own credentials.** Try every other route first. When stuck, send mono a Telegram message naming the job, the link and the exact reason (for example "reCAPTCHA on submit"), and mark the application `mono to send`. A hand-off without a stated reason is not allowed. | 2026-11-07 |
 | **Email applications.** When a company's contact point in the Applications tab is an email address, send the application to it directly through the Gmail connector, without asking mono first. The email follows every application text rule here (Mono Ruzi, github.com/monoruz, truthful location, no criteria) and attaches the closest track resume. Then update the Sheet as for any successful application. | 2026-11-07 |
-| **Outreach (track C) is automatic (mono, 2026-11-10).** Every qualifying outreach company gets mono's resume, fully automated with no approval, in the same run that finds it. This also covers every earlier C lead in the Sheet and the seen-jobs ledger that has not yet been contacted. Send one short, personalised email from mono's Gmail (as Mono Ruzi) to the company's own published contact for hiring (careers or jobs address, contact form, or a founder or CTO address the company itself publishes), naming the dated signal that prompted it and attaching the closest track resume. All application text rules apply. One email per company; no automated follow-ups. Then record it in the Applications tab as Applied and send the Telegram "application submitted" message. This replaces the 2026-10-25 "no cold outreach" rule. | 2026-11-10 |
+| **Outreach (track C) is automatic (mono, 2026-11-10).** Every qualifying outreach company gets mono's resume, fully automated with no approval, in the same run that finds it. This also covers every earlier C lead in the Sheet that has not yet been contacted. Send one short, personalised email from mono's Gmail (as Mono Ruzi) to the company's own published contact for hiring (careers or jobs address, contact form, or a founder or CTO address the company itself publishes), naming the dated signal that prompted it and attaching the closest track resume. All application text rules apply. One email per company; no automated follow-ups. Then record it in the Applications tab as Applied and send the Telegram "application submitted" message. This replaces the 2026-10-25 "no cold outreach" rule. | 2026-11-10 |
 | The name is always **Mono Ruzi**; the GitHub link is always **github.com/monoruz**. | 2026-10-25 |
 | Never state the job-search criteria in application text: no pay minimums, payment routes (crypto, Estonian invoicing), sanctions, entity or eligibility conditions in answers, cover letters or summaries. | 2026-10-25 |
 | Location on forms: **Tehran, Iran**, stated plainly with no commentary; never conceal residence. When a form's location list has no Iran option, use **Yerevan, Armenia**. The LinkedIn profile location stays as it is (Yerevan, Armenia). | 2026-11-07 |
