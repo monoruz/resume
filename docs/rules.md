@@ -124,6 +124,7 @@ default procedure differ, the rule wins.
 | No email address, password, token or other secret is ever committed to this repo. | standing |
 | **Every new standing rule goes into this repo as a pull request**, usually as a row in this file. Project memory alone is not enough. | 2026-11-07 |
 | **Telegram messages** go to mono for four events only: new job (with description and company details), application submitted, company reply (🟢 interview, 🔴 rejected, 🎉 offer), and pending applications (🖐️ you send it, ✍️ needs your OK). Each has a bold emoji header, one emoji bullet per field and a 🔗 link line. Templates and setup are in section 8, Telegram notifications. | 2026-11-07 |
+| **Search metrics to Telegram (mono, 2026-12-10).** At the end of every search run, send mono one Telegram message with the run's search metrics: tiers due, coverage % (due sources complete / due), sources checked, sources not checked with reasons, listings discovered, verified qualifying, applications sent and waiting on mono, and gaps or limitations. This is a fifth Telegram event alongside the four above. | 2026-12-10 |
 
 ## 2. Job discovery
 
