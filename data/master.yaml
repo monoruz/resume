@@ -972,6 +972,8 @@ projects:
         group: content-pipeline
         tags: [ai, agents, automation, llm, orchestration, github, product-engineering, workflow]
         impact: high
+      # mono (2026-12-14): before the AsyncTask table, agent launches failed without
+      # leaving any trace, so a failed launch was invisible. Safe to cite as "what broke".
       - text: >-
           Made those launches durable with an AsyncTask job table covering six job kinds:
           a row is written when work is queued, deleted on success, and retained with
