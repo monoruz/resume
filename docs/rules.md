@@ -145,7 +145,7 @@ default procedure differ, the rule wins.
 |---|---|
 | Job search is AI research only: web search plus opening and reading each page. Never write or run Python, scrapers, feed parsers or search scripts for discovery. (A scraper was built once and removed in PR #1.) | 2026-10-19 |
 | Exclude Iranian companies (also recorded in the criteria addendum). | 2026-10-20 |
-| **LinkedIn is read and applied to only through mono's signed-in Chrome browser extension**, driven from a remote session on mono's Mac. Read listings by hand, one at a time in a new tab, from the first results page only. Never scrape, bulk-export or automate it. Applications there follow the automatic-apply rule in section 5; no one is messaged and nothing on the profile is changed without mono's yes. When the extension is not available in a session, do not fetch LinkedIn any other way: record the lead as `unverified (LinkedIn: check in Chrome)` and say so in the summary. | 2026-11-07 |
+| **LinkedIn is read and applied to only through a browser on mono's Mac where mono is signed in**: the Claude desktop app's built-in browser, reached from the run's linked device (preferred since 2026-12-14, D5), or the Chrome extension through Remote Control as a fallback. Read listings by hand, one at a time in a new tab, from the first results page only. Never scrape, bulk-export or automate it. Applications there follow the automatic-apply rule in section 5; no one is messaged and nothing on the profile is changed without mono's yes. When neither browser is available in a session, do not fetch LinkedIn any other way: record the lead as `unverified (LinkedIn: check on the Mac)` and say so in the summary. | 2026-11-07, 2026-12-14 |
 | Always confirm an HN "Who is hiring?" claim on the employer's own page (a post once offered a UK visa while the employer page required UK residence). | 2026-11-03 |
 
 ### Sources that worked
@@ -220,6 +220,31 @@ file, section 2a) and the exhaustive-search rule still apply in full.
 | Source-group subagents | One subagent per source group (2-6 sources), built from `track-prompts/base.txt` plus `track-prompts/tracks/<track>.txt`; it returns only proposed rows in full, one line per excluded or unverified lead, and the Search Log lines. The 69 old per-day prompt files are in `track-prompts/archive/`. |
 | Mac-only sites | 18 sites that failed from the cloud on 2026-12-04 (blocked, robots or JavaScript-only; list in `sources.md`) are never fetched from the cloud. The Mac Chrome session checks them with LinkedIn; when the Mac is offline they are logged "not checked (Mac-only, Mac offline)". |
 | Memory | Project history (Iran track, old interviews, PR states) moved to an archive memory file; no rule was removed. |
+
+## 2c. Fix plan for conversion, yield, regions and autonomy (mono, 2026-12-14)
+
+mono approved the whole plan ("go fix") after a diagnosis of 99 applications (2 past the CV
+screen) and 729 leads (19 qualifying). Every strict rule above stays unchanged: entity check,
+no confirmation, AI research only, never invented claims, never stating the criteria, 7-day
+freshness.
+
+| # | Rule | Where it lives |
+|---|---|---|
+| C1 | Rank every lead by hire-ability and apply in that order: **H1** remote contractor/B2B or EOR at a non-US/non-Israeli employer open to Iran-based candidates; **H2** relocation to the Gulf, Turkey, the Caucasus, Cyprus or Asia with visa support stated; **H3** EU/UK relocation only when the posting explicitly sponsors candidates from abroad. | run card, base prompt |
+| C3 | Skip Staff, Principal, Lead and management titles, and Go/Rust/Java/C#/C++/Scala-primary roles, unless `data/master.yaml` supports them. | run card, base prompt |
+| D1 | **Tailored resume per application.** From the closest track HTML (`resumes/general-*/` in the project files), rewrite the tagline and summary, reorder bullets and skills and mirror the job's wording, using only facts in `master.yaml`; exactly 2 pages; saved to `resumes/tailored/<company-role>.pdf`. This replaces the 2026-11-11 "only the three PDFs" rule; the track PDFs remain the fallback; never `general-software-engineer`, never a platform profile. | run card |
+| D2 | The three track resumes carry a second contact line: "Open to relocation \| Available as a remote contractor (B2B)". Location stays "Tehran, Iran". | resumes |
+| D3 | **One follow-up email** 7-10 days after an application or outreach email with no reply, to a recruiter or careers address the company publishes or that wrote to mono. Never a second one. | run card |
+| D4 | **Yield rule for sources.** At the end of each 6-run cycle, a tier-1 or tier-2 source with no qualifying lead moves down one tier; a tier-3 source with none in two cycles is dropped. remote3.co dropped 2026-12-14. | `job-scan/sources.md` |
+| D5 | The Mac step uses the Claude desktop app's built-in browser (mono signed in to LinkedIn and Google once) through the run's linked device; Remote Control is only the fallback. | run card, section 2 |
+| D6 | Forms that require video answers or ask applicants not to use AI are skipped and logged, not handed to mono. | section 5 |
+| S1 | **Company-first track T.** `job-scan/target-companies.md` lists non-US/non-Israeli employers with a cached, sourced entity; every run reads 20 of their boards and adds 10 researched companies until the list holds 150. | `track-prompts/tracks/T.txt` |
+| S2 | **Entity cache.** A sourced entity in `target-companies.md` or Companies!M is reused when the posting names no other entity. | base prompt |
+| R1 | **Track B3 trial** (Asia-Pacific, mainland China via English careers pages, Hong Kong, South America) for one 6-run cycle, then kept or dropped by yield. | `tracks/B3.txt`, `sources.md` |
+| A1 | **Answer bank.** Essay and screening answers come from `job-scan/answer-bank.md` (facts from mono only). A missing fact is answered truthfully and briefly and added to its Open list. | project files |
+| A2 | Email verification links are read with the Gmail connector and opened in the browser. Passwords and one-time codes are never typed by the assistant. | run card |
+| A3 | **One mono queue per run.** Everything that truly needs mono (captcha, sign-in, a missing fact) goes into one Telegram message at the end of the run, each item prefilled with its link and the single action left. | run card |
+| M1 | Applications column Q **Stage reached** (0 not sent, 1 sent/in review/rejected at screen, 2 recruiter contact or assessment, 3 interview, 4 final interview, 5 offer) is set on every change; the run report includes the funnel. | Sheet |
 
 ## 3. Daily scheduled search
 
@@ -334,7 +359,7 @@ that has the Sheets connector imports them.
 | **Apply as soon as the job is found (mono, 2026-11-08).** A qualifying A or B vacancy is applied to in the same run that finds it. It is never held until mono writes in a thread. If the application has to wait (for example the session on mono's Mac is parked or offline), send mono a Telegram message right away with the job, the link and what it is waiting on. | 2026-11-08 |
 | **Hand off to mono only for a captcha or reCAPTCHA, or a login wall that needs mono's own credentials.** Try every other route first. When stuck, send mono a Telegram message naming the job, the link and the exact reason (for example "reCAPTCHA on submit"), and mark the application `mono to send`. A hand-off without a stated reason is not allowed. | 2026-11-07 |
 | **Email applications.** When a company's contact point in the Applications tab is an email address, send the application to it directly through the Gmail connector, without asking mono first. The email follows every application text rule here (Mono Ruzi, github.com/monoruz, truthful location, no criteria) and attaches the closest track resume. Then update the Sheet as for any successful application. | 2026-11-07 |
-| **Outreach (track C) is automatic (mono, 2026-11-10).** Every qualifying outreach company gets mono's resume, fully automated with no approval, in the same run that finds it. This also covers every earlier C lead in the Sheet that has not yet been contacted. Send one short, personalised email from mono's Gmail (as Mono Ruzi) to the company's own published contact for hiring (careers or jobs address, contact form, or a founder or CTO address the company itself publishes), naming the dated signal that prompted it and attaching the closest track resume. All application text rules apply. One email per company; no automated follow-ups. Then record it in the Applications tab as Applied and send the Telegram "application submitted" message. This replaces the 2026-10-25 "no cold outreach" rule. | 2026-11-10 |
+| **Outreach (track C) is automatic (mono, 2026-11-10).** Every qualifying outreach company gets mono's resume, fully automated with no approval, in the same run that finds it. This also covers every earlier C lead in the Sheet that has not yet been contacted. Send one short, personalised email from mono's Gmail (as Mono Ruzi) to the company's own published contact for hiring (careers or jobs address, contact form, or a founder or CTO address the company itself publishes), naming the dated signal that prompted it and attaching the closest track resume. All application text rules apply. One email per company, plus at most one follow-up (section 2c, D3). Then record it in the Applications tab as Applied and send the Telegram "application submitted" message. This replaces the 2026-10-25 "no cold outreach" rule. | 2026-11-10 |
 | The name is always **Mono Ruzi**; the GitHub link is always **github.com/monoruz**. | 2026-10-25 |
 | Never state the job-search criteria in application text: no pay minimums, payment routes (crypto, Estonian invoicing), sanctions, entity or eligibility conditions in answers, cover letters or summaries. | 2026-10-25 |
 | Location on forms: **Tehran, Iran**, stated plainly with no commentary; never conceal residence. When a form's location list has no Iran option, use **Yerevan, Armenia**. The LinkedIn profile location stays as it is (Yerevan, Armenia). | 2026-11-07 |
@@ -343,7 +368,7 @@ that has the Sheets connector imports them.
 | Answer only what a field asks; leave optional fields and remarks blank. | 2026-10-25 |
 | Answers come only from `data/master.yaml`. | 2026-10-25 |
 | Personal form fields (date of birth, citizenship, marital status, children) come from `docs/personal-info.md`. Fill them only when a form asks. | 2026-11-07 |
-| Use the latest track resumes (2026-10-25): **backend**, **platform-sre** and **ai-llm**. They are in the project files under `resumes/`, saved on LinkedIn, and in the `resumes/` folder of mono's jobs folder on the Mac. Pick the track closest to the vacancy. | 2026-10-25 |
+| Use the latest track resumes (2026-10-25; header line "Open to relocation | Available as a remote contractor (B2B)" added 2026-12-14, D2), or a resume tailored from them per job (D1, section 2c): **backend**, **platform-sre** and **ai-llm**. They are in the project files under `resumes/`, saved on LinkedIn, and in the `resumes/` folder of mono's jobs folder on the Mac. Pick the track closest to the vacancy. | 2026-10-25 |
 | **Always send mono's custom PDF resume (mono, 2026-11-11).** Every application and outreach email attaches one of the generated PDF resumes (the closest track, or a tailored `jobs/<slug>/resume.pdf`). Never submit a platform profile in place of a resume: no "apply with LinkedIn", "use my Indeed/Himalayas/Wellfound profile" or imported-profile option. When a form offers both, choose upload and attach the PDF; if it accepts only a profile, use the PDF anyway through any upload field it has, and add the job to the hand-off list with that reason only when no upload exists. | 2026-11-11 |
 | Never solve a captcha or reCAPTCHA: it is the one step that is always mono's. | 2026-10-25 |
 
@@ -357,7 +382,7 @@ that has the Sheets connector imports them.
 | BambooHR (some) | mono | reCAPTCHA v2; may need a street address and postal code |
 | Workable | assistant from mono's Mac session; mono only if that is blocked too | Cloudflare blocks the cloud server (error 1015) |
 | Himalayas, LinkedIn | assistant (LinkedIn through the Chrome extension) | sign-in or account creation is allowed |
-| Forms with video answers | mono | a video of mono cannot be produced |
+| Forms with video answers or a "do not use AI" request | nobody: skipped and logged `skipped: video / no-AI form` (D6, 2026-12-14) | a video of mono cannot be produced |
 
 ### Files (project files, not this repo)
 
