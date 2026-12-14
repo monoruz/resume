@@ -1,139 +1,118 @@
 # Standing rules and workflows
 
-> ## STRICT RULE: never ask for approval to apply (mono, 2026-11-10)
+> ## STRICT: never ask for approval to apply (mono, 2026-11-10)
 >
-> **Never ask mono for approval, confirmation or a "yes" before applying to a job.** This
-> covers submitting any application form and sending any application or outreach email.
-> Pausing for confirmation breaks the automated cycle; mono has stated there is no risk in
-> applying and that this is the final word on it.
+> Never ask mono for approval, confirmation or a "yes" before submitting any application
+> form or sending any application/outreach email. Pausing breaks the automated cycle;
+> mono states there is no risk and this is final. Overrides every older approval rule here.
 >
-> | Allowed to stop a run | Not allowed to stop a run |
+> | May stop a run | May not stop a run |
 > |---|---|
-> | A captcha or reCAPTCHA | Waiting for mono's approval or confirmation |
-> | A login wall that needs mono's own existing credentials | Showing mono the answers first |
+> | Captcha / reCAPTCHA | Waiting for mono's approval or confirmation |
+> | Login wall needing mono's own existing credentials | Showing mono the answers first |
 > | | Privacy notices, consents, terms, account creation |
-> | | A required answer with no supporting fact: answer it truthfully (for example 0 or No) and continue |
+> | | A required answer with no supporting fact: answer truthfully (e.g. 0 or No), continue |
 >
-> When a run does stop, send mono a Telegram message with the job, the link and the
-> exact reason, and move on to the next job. This rule overrides every older rule in this
-> repo that asks for approval before applying.
+> When a run stops: Telegram mono the job, link and exact reason; move to the next job.
 
-> ## STRICT RULE: verify HQ and hiring entity before every application (mono, 2026-11-14)
+> ## STRICT: verify HQ and hiring entity before every application (mono, 2026-11-14)
 >
-> **No application or outreach email goes out until the company's HQ country and the
-> employing entity for that role are recorded with a source.** This check runs after the
-> criteria filter and before the application, and the no-confirmation rule above does
-> not skip it. A London, Amsterdam or "remote" location never answers it: ElevenLabs
-> (Eleven Labs Inc., New York) was applied to on 2026-10-27 because the role was listed
-> as London/remote while the employer was unknown.
+> No application or outreach email until the company's HQ country **and** the employing
+> entity for the role are recorded with a source. Runs after the criteria filter, before
+> applying; the no-approval rule does not skip it. A London, Amsterdam or "remote"
+> location never answers it (ElevenLabs, Eleven Labs Inc., New York, was applied to on
+> 2026-10-27 as London/remote with the employer unknown).
 >
-> | Step | What to check | Result |
+> | Step | Check | Result |
 > |---|---|---|
-> | 1 | HQ country, from the imprint, terms, privacy policy or national registry (not the job location) | write it to Companies "HQ and entity" with the link |
-> | 2 | Employing entity for this role: the legal name in the posting, offer terms, ATS privacy notice ("data controller") or job-board entity field | write it to Jobs "Hiring entity" with the link |
-> | 3 | HQ in the US or Israel | apply only when step 2 names a non-US/non-Israeli entity that employs or contracts for this role; otherwise `excluded: US/Israel entity` |
-> | 4 | Employing entity in the US or Israel, whatever the HQ | `excluded: US/Israel entity` |
-> | 5 | Entity not found, or sources disagree (for example Berlin on one page, San Francisco on another) | do not apply; mark `unverified (entity)` and keep it as a lead only |
+> | 1 | HQ country from imprint, terms, privacy policy or national registry (not job location) | Companies "HQ and entity" + link |
+> | 2 | Employing entity: legal name in posting, offer terms, ATS privacy notice ("data controller") or job-board entity field | Jobs "Hiring entity" + link |
+> | 3 | HQ in US or Israel | apply only if step 2 names a non-US/non-Israeli entity employing/contracting for this role; else `excluded: US/Israel entity` |
+> | 4 | Employing entity in US or Israel, any HQ | `excluded: US/Israel entity` |
+> | 5 | Entity not found, or sources disagree (e.g. Berlin on one page, San Francisco on another) | don't apply; `unverified (entity)`, lead only |
 >
-> A label such as "Low-priority/unverified" is never enough to apply. Only a row whose
-> entity is confirmed by step 2 can be applied to. The 10-27 batch skipped this check
-> (ElevenLabs, Stream, both Supabase roles).
+> "Low-priority/unverified" is never enough; only a step-2-confirmed row is applied to.
+> The 10-27 batch skipped this (ElevenLabs, Stream, both Supabase roles).
 
-Rules mono has given during the job search that were not yet written down in this repo.
-They carry the same authority as `docs/job-search-criteria.md`; where a rule here and a
-default procedure differ, the rule wins.
-
-| Area | Where else it is covered |
-|---|---|
-| Job-search constraints, labels, ranking | `docs/job-search-criteria.md` |
-| Company sources and ranking signals | `docs/company-sources.md` |
-| Research procedure, ledger, daily dedup | `.claude/skills/job-research/SKILL.md` |
-| Everything below | this file only |
+Rules below carry the same authority as `docs/job-search-criteria.md`; a rule here beats
+a default procedure. Elsewhere: constraints/labels/ranking → criteria file; company
+sources and signals → `docs/company-sources.md`; research procedure, ledger, dedup →
+`.claude/skills/job-research/SKILL.md`. Everything below lives only here.
 
 ## 1. General
 
 | Rule | Since |
 |---|---|
-| Never mention the AI assistant in commit messages, PR text or code. | standing |
-| Prefer tables and visual layouts over plain prose in reports and replies. | standing |
-| No email address, password, token or other secret is ever committed to this repo. | standing |
-| **Every new standing rule goes into this repo as a pull request**, usually as a row in this file. Project memory alone is not enough. | 2026-11-07 |
-| **Telegram messages** go to mono for four events only: new job (with description and company details), application submitted, company reply (🟢 interview, 🔴 rejected, 🎉 offer), and pending applications (🖐️ you send it, ✍️ needs your OK). Each has a bold emoji header, one emoji bullet per field and a 🔗 link line. Templates and setup are in section 8, Telegram notifications. | 2026-11-07 |
+| Never mention the AI assistant in commits, PR text or code. | standing |
+| Prefer tables and visual layouts to prose in reports and replies. | standing |
+| Never commit an email address, password, token or other secret. | standing |
+| **Every new standing rule lands as a PR**, usually a row in this file; project memory alone is not enough. | 2026-11-07 |
+| **Telegram** to mono for four events only (§8): new job, application submitted, company reply (🟢 interview, 🔴 rejected, 🎉 offer), pending applications (🖐️ you send it, ✍️ needs your OK). Bold emoji header, one emoji bullet per field, 🔗 link line. | 2026-11-07 |
 
 ## 2. Job discovery
 
 | Rule | Since |
 |---|---|
-| Job search is AI research only: web search plus opening and reading each page. Never write or run Python, scrapers, feed parsers or search scripts for discovery. (A scraper was built once and removed in PR #1.) | 2026-10-19 |
-| Exclude Iranian companies (also recorded in the criteria addendum). | 2026-10-20 |
-| **LinkedIn is read and applied to only through mono's signed-in Chrome browser extension**, driven from a remote session on mono's Mac. Read listings by hand, one at a time in a new tab, from the first results page only. Never scrape, bulk-export or automate it. Applications there follow the automatic-apply rule in section 5; no one is messaged and nothing on the profile is changed without mono's yes. When the extension is not available in a session, do not fetch LinkedIn any other way: record the lead as `unverified (LinkedIn: check in Chrome)` and say so in the summary. | 2026-11-07 |
-| Always confirm an HN "Who is hiring?" claim on the employer's own page (a post once offered a UK visa while the employer page required UK residence). | 2026-11-03 |
+| AI research only: web search plus opening and reading each page. Never write/run Python, scrapers, feed parsers or search scripts (one was built and removed in PR #1). | 2026-10-19 |
+| Exclude Iranian companies (definition: criteria addendum). | 2026-10-20 |
+| **LinkedIn only via mono's signed-in Chrome extension**, from a remote session on mono's Mac: listings read by hand, one per new tab, first results page only; never scrape, bulk-export or automate. Applying there follows §5; no messages or profile changes without mono's yes. No extension in a session → don't fetch LinkedIn any other way; record `unverified (LinkedIn: check in Chrome)` and say so in the summary. | 2026-11-07 |
+| Confirm every HN "Who is hiring?" claim on the employer's own page (a post once offered a UK visa while the employer required UK residence). | 2026-11-03 |
 
-### Sources that worked
-
-- The monthly HN "Who is hiring?" thread (posted on the first weekday of the month by
-  user `whoishiring`) was the best source in early November. Read it through the
-  hn.algolia.com search API, for example `tags=comment,story_<id>&query=visa`.
+**Source that worked:** the monthly HN "Who is hiring?" thread (first weekday, user
+`whoishiring`) was best in early November. Read via the hn.algolia.com search API, e.g.
+`tags=comment,story_<id>&query=visa`.
 
 ## 3. Daily scheduled search
 
-A scheduled task runs every day at 08:43 Asia/Tehran and posts into the
-"Daily job opportunity search" thread. Its steps, in order:
+Runs daily 08:43 Asia/Tehran, posting to the "Daily job opportunity search" thread.
 
-| Step | What it does |
+| Step | Action |
 |---|---|
-| 0 | Pull `main`; re-read the job-research skill, `docs/job-search-criteria.md` (with addendum), `docs/company-sources.md`, `data/master.yaml`, and this file. Run date = today, 7-day freshness cut-off. |
-| 1 | Read the seen-jobs ledger first; never re-propose a key or URL in it (see the skill's "Daily run and de-duplication"). |
-| 2 | Run tracks A (remote), B (sponsored relocation), C (outreach) in parallel. **Each track gets at most 30 page fetches** (the fetch budget is about 100 pages/hour shared by the whole session) and starts by resolving the previous day's `unverified` rows for its track. |
-| 2b | LinkedIn leads through the Chrome extension only (section 2). |
-| 3 | Profile every proposed company (size, hiring activity, headcount growth, growth status, funding and budget, leadership changes, HQ and entity, reputation, comments). Each figure has a link and date, otherwise "not found". |
-| 4 | **No markdown report file (mono, 2026-11-09).** Do not write `job-scan/reports/<date>.md`; record every result in the Google Sheet instead (step 4b). Still append to the seen-jobs ledger, which is the dedup source. Nothing from a run is committed to this repo. |
-| 4b | Update the Google Sheet with every new, excluded and unverified lead, company and application (section 4). Only when no Sheets access exists in the session, stage the rows for import instead. |
-| 5 | Apply to every new qualifying A/B vacancy, and email every new qualifying C outreach company, automatically, in this same run, as soon as it is found (section 5). Never wait for mono to write; if the Mac session is parked, send a Telegram message at once. Hand off only with a stated reason, sent by Telegram. |
-| 6 | Post one short, table-first summary (no file attached): top results per group, short company table, excluded count by reason, applications drafted and what each needs from mono, whether the Sheet was updated or rows staged, whether LinkedIn was checked, open questions. One line if nothing new qualifies. |
+| 0 | Pull `main`; re-read the job-research skill, criteria (with addenda), `company-sources.md`, `master.yaml`, this file. Run date = today; 7-day freshness cut-off. |
+| 1 | Read the seen-jobs ledger first; never re-propose a key or URL in it (skill: "Daily run and de-duplication"). |
+| 2 | Tracks A (remote), B (sponsored relocation), C (outreach) in parallel. **≤30 page fetches per track** (session budget ≈100 pages/hour); each starts by resolving the previous day's `unverified` rows for its track. |
+| 2b | LinkedIn via Chrome extension only (§2). |
+| 3 | Profile every proposed company (size, hiring activity, headcount growth, growth status, funding/budget, leadership changes, HQ and entity, reputation, comments); each figure with link and date, else "not found". |
+| 4 | **No markdown report (mono, 2026-11-09)**: don't write `job-scan/reports/<date>.md`. Still append to the seen-jobs ledger (dedup source). Nothing from a run is committed. |
+| 4b | Update the Google Sheet with every new, excluded and unverified lead, company and application (§4); stage rows only if the session has no Sheets access. |
+| 5 | Apply to every new qualifying A/B vacancy and email every new qualifying C company, automatically, in this run, as found (§5). Never wait for mono; if the Mac session is parked, Telegram at once. Hand off only with a stated reason, by Telegram. |
+| 6 | One short table-first summary, no file: top results per group, short company table, excluded count by reason, applications drafted and what each needs from mono, Sheet updated or rows staged, LinkedIn checked or not, open questions. One line if nothing qualifies. |
 
 ## 4. Google Sheet job tracker
 
-**Rule (mono, 2026-11-09): "there is no need to report in md file. just keep sheet updated".**
-Runs no longer write markdown report files; the Sheet is the only record of results.
-
-**Rule (mono, 2026-11-04): "from now on please update all datas on google sheet".**
-The Google Sheet "Job Search Tracker" in mono's Drive is the source of truth for every
-job lead, company profile and application status. The markdown ledgers and
-`job-tracker.xlsx` in the project files are backups and the dedup source only.
-
-**Rule (mono, 2026-11-07): update the Sheet right after every successful application.**
-As soon as a submission is confirmed, add or update its row in the Applications tab
-(status, date, notes) and set the job's Status and Application IDs in the Jobs tab, in
-the same session, before moving on to the next form.
+| Rule (mono) | Since |
+|---|---|
+| "there is no need to report in md file. just keep sheet updated": the Sheet is the only record of results. | 2026-11-09 |
+| "from now on please update all datas on google sheet": "Job Search Tracker" in mono's Drive is the source of truth for leads, company profiles, application status. Markdown ledgers and `job-tracker.xlsx` in project files are backups and dedup source only. | 2026-11-04 |
+| Right after each confirmed submission, in the same session and before the next form: add/update the Applications row (status, date, notes) and set the job's Status and Application IDs in Jobs. | 2026-11-07 |
 
 ### Tabs
 
 | Tab | Columns |
 |---|---|
-| Jobs | Job ID (`J0001`…), Company ID, Company *(formula)*, Role, Track (A Remote / B Relocation / C Outreach), Status (proposed / excluded / unverified), Label, Fit, First seen, Last seen, Posted, Location, Type, Pay, Visa sponsorship, Iran work, Payment route, Hiring entity, Language, Outreach angle, Listing URL, Ledger note, Daily reports, Application IDs, Ledger key: **25 columns** |
-| Companies | Company ID (= website domain, same as the ledger key domain), Company, Website, three count columns *(formula)*, then Size, Hiring activity, Headcount growth, Growth status, Funding and budget, Leadership changes, HQ and entity, Reputation, Comments, First profiled, Last profiled |
-| Applications | Application ID (`APP001`…), Company ID, Company *(formula)*, Job ID, Role, ledger #, Status, Notes |
+| Jobs (**25 columns**) | Job ID (`J0001`…), Company ID, Company *(formula)*, Role, Track (A Remote / B Relocation / C Outreach), Status (proposed / excluded / unverified), Label, Fit, First seen, Last seen, Posted, Location, Type, Pay, Visa sponsorship, Iran work, Payment route, Hiring entity, Language, Outreach angle, Listing URL, Ledger note, Daily reports, Application IDs, Ledger key |
+| Companies | Company ID (= website domain = ledger key domain), Company, Website, three count columns *(formula)*, Size, Hiring activity, Headcount growth, Growth status, Funding and budget, Leadership changes, HQ and entity, Reputation, Comments, First profiled, Last profiled |
+| Applications | Application ID (`APP001`…), Company ID, Company *(formula)*, Job ID, Role, ledger #, Status, Notes (plus N-P, §6) |
 | About | Legend |
 
 ### Writing rules
 
 | Rule | Why |
 |---|---|
-| Leave the formula columns empty when appending: `Jobs!C`, `Applications!C`, `Companies!D:F`. | Each is one ARRAYFORMULA in the header cell; a value breaks it with `#REF`. |
-| Add a new company to Companies before any job that references it; reuse an existing Company ID (domain). | Lookups key on Company ID. |
+| Leave formula columns empty when appending: `Jobs!C`, `Applications!C`, `Companies!D:F`. | Each is one ARRAYFORMULA in the header; a value breaks it (`#REF`). |
+| Add a new company before any job referencing it; reuse existing Company IDs (domain). | Lookups key on Company ID. |
 | Append below the last row; IDs continue the sequence. | Stable IDs across tabs. |
-| Prefix date-like or range-like text (`10-23`, `11-50`, `+16%`) with an apostrophe. | Sheets parses typed values. |
-| Match updates to existing rows on Ledger key (column Y). | Row positions shift. |
-| Verify a bulk import with a temporary COUNTIF / SUMPRODUCT(ROW) checksum in a spare About cell, then clear it. | A hand-copy slip once shifted rows by one; the checksum caught it. |
+| Apostrophe-prefix date/range-like text (`10-23`, `11-50`, `+16%`). | Sheets parses typed values. |
+| Match updates on Ledger key (column Y). | Row positions shift. |
+| Verify bulk imports with a temporary COUNTIF / SUMPRODUCT(ROW) checksum in a spare About cell, then clear it. | A hand-copy slip once shifted rows by one; the checksum caught it. |
 
-### Status colors
+### Status colors (mono, 2026-11-07)
 
-**Rule (mono, 2026-11-07): statuses are color-coded.** On the Jobs and Applications tabs,
-conditional formatting colors the whole row by its Status, matched on the status's first
-word. The legend is on the About tab (rows 11-20).
+Conditional formatting on Jobs and Applications colors the whole row by Status, matched
+on its first word; legend on About rows 11-20. A new status must start with one of these
+words or stays uncolored. No manual fills over the formatting.
 
-| Color | Status group | Status values |
+| Color | Group | Values |
 |---|---|---|
 | Dark green, bold | Offer | offer received |
 | Light blue | Interview | interview booked or scheduled |
@@ -145,18 +124,15 @@ word. The legend is on the About tab (rows 11-20).
 | Light red | Rejected | rejected |
 | Grey, faded | Excluded | excluded, skipped, closed |
 
-A new status value must start with one of these words, or its row stays uncolored. Do not
-add manual fills over the conditional formatting.
-
 ### Staging route
 
-The daily search session has no Sheets access. It writes the same rows, in the Sheet's
-column order, to `job-scan/sheet-staging/<date>.md` in the project files, and a session
-that has the Sheets connector imports them.
+The daily search session has no Sheets access: it writes the same rows, in Sheet column
+order, to `job-scan/sheet-staging/<date>.md` in project files; a session with the Sheets
+connector imports them.
 
-| Staging section | Contents |
+| Section | Contents |
 |---|---|
-| Companies to add | **Every** new Company ID in the day's jobs (name + domain stub is enough), not only the profiled ones |
+| Companies to add | **Every** new Company ID in the day's jobs (name + domain stub suffices), not only profiled ones |
 | Companies to update | Profile fields by Company ID |
 | Jobs to append | Next Job IDs; **every row has all 25 cells** |
 | Jobs to update | Last seen / Status changes, keyed by Ledger key |
@@ -166,23 +142,22 @@ that has the Sheets connector imports them.
 
 | Rule | Since |
 |---|---|
-| Applying is on for every qualifying lead ("start to apply to all", 2026-10-25; "apply after you find the job", 2026-10-28). The daily search drafts an application for each new proposed A or B vacancy. Not for internships, fellowships, or management roles the career file cannot support. | 2026-10-28 |
-| **Apply automatically (mono, 2026-11-07).** Every application that passes the criteria and the HQ/entity check at the top of this file is submitted without asking mono, on any route: company careers sites, ATS forms, email, LinkedIn. Use full permission: accept privacy notices, consents and terms, create an account when a form requires one, and answer every required field. Before submitting, check every typed field on the Review page against these rules. Answers come only from verified facts (`data/master.yaml`, `docs/personal-info.md`, what mono has confirmed); a required answer that no verified fact supports is answered truthfully (for example 0 or No), never invented and never a reason to wait. Never write a password into this repo, the Sheet or a Telegram message. | 2026-11-07 |
-| **Apply as soon as the job is found (mono, 2026-11-08).** A qualifying A or B vacancy is applied to in the same run that finds it. It is never held until mono writes in a thread. If the application has to wait (for example the session on mono's Mac is parked or offline), send mono a Telegram message right away with the job, the link and what it is waiting on. | 2026-11-08 |
-| **Hand off to mono only for a captcha or reCAPTCHA, or a login wall that needs mono's own credentials.** Try every other route first. When stuck, send mono a Telegram message naming the job, the link and the exact reason (for example "reCAPTCHA on submit"), and mark the application `mono to send`. A hand-off without a stated reason is not allowed. | 2026-11-07 |
-| **Email applications.** When a company's contact point in the Applications tab is an email address, send the application to it directly through the Gmail connector, without asking mono first. The email follows every application text rule here (Mono Ruzi, github.com/monoruz, truthful location, no criteria) and attaches the closest track resume. Then update the Sheet as for any successful application. | 2026-11-07 |
-| **Outreach (track C) is automatic (mono, 2026-11-10).** Every qualifying outreach company gets mono's resume, fully automated with no approval, in the same run that finds it. This also covers every earlier C lead in the Sheet and the seen-jobs ledger that has not yet been contacted. Send one short, personalised email from mono's Gmail (as Mono Ruzi) to the company's own published contact for hiring (careers or jobs address, contact form, or a founder or CTO address the company itself publishes), naming the dated signal that prompted it and attaching the closest track resume. All application text rules apply. One email per company; no automated follow-ups. Then record it in the Applications tab as Applied and send the Telegram "application submitted" message. This replaces the 2026-10-25 "no cold outreach" rule. | 2026-11-10 |
-| The name is always **Mono Ruzi**; the GitHub link is always **github.com/monoruz**. | 2026-10-25 |
-| Never state the job-search criteria in application text: no pay minimums, payment routes (crypto, Estonian invoicing), sanctions, entity or eligibility conditions in answers, cover letters or summaries. | 2026-10-25 |
-| Location on forms: **Tehran, Iran**, stated plainly with no commentary; never conceal residence. When a form's location list has no Iran option, use **Yerevan, Armenia**. The LinkedIn profile location stays as it is (Yerevan, Armenia). | 2026-11-07 |
-| **On-site, relocation and visa-sponsorship jobs (track B): minimum US$4,000 per month.** Reject any such job whose stated pay is below it. Remote jobs keep the US$3,000 full-time and US$2,000 part-time minimums from the criteria file. | 2026-11-07 |
-| Expected-salary fields: when a form asks for it, answer US$4,000 per month for on-site, relocation and visa-sponsorship jobs, converted to the form's currency at the current rate (for example AED 14,690 at the 3.6725 peg). Fill it only when the field asks; this does not lift the rule against stating the criteria elsewhere. | 2026-11-07 |
-| Answer only what a field asks; leave optional fields and remarks blank. | 2026-10-25 |
-| Answers come only from `data/master.yaml`. | 2026-10-25 |
-| Personal form fields (date of birth, citizenship, marital status, children) come from `docs/personal-info.md`. Fill them only when a form asks. | 2026-11-07 |
-| Use the latest track resumes (2026-10-25): **backend**, **platform-sre** and **ai-llm**. They are in the project files under `resumes/`, saved on LinkedIn, and in the `resumes/` folder of mono's jobs folder on the Mac. Pick the track closest to the vacancy. | 2026-10-25 |
-| **Always send mono's custom PDF resume (mono, 2026-11-11).** Every application and outreach email attaches one of the generated PDF resumes (the closest track, or a tailored `jobs/<slug>/resume.pdf`). Never submit a platform profile in place of a resume: no "apply with LinkedIn", "use my Indeed/Himalayas/Wellfound profile" or imported-profile option. When a form offers both, choose upload and attach the PDF; if it accepts only a profile, use the PDF anyway through any upload field it has, and add the job to the hand-off list with that reason only when no upload exists. | 2026-11-11 |
-| Never solve a captcha or reCAPTCHA: it is the one step that is always mono's. | 2026-10-25 |
+| Apply to every qualifying lead ("start to apply to all", 10-25; "apply after you find the job", 10-28): draft for each new proposed A/B vacancy. Not for internships, fellowships, or management roles the career file can't support. | 2026-10-28 |
+| **Apply automatically.** Every application passing the criteria and the HQ/entity check is submitted without asking, on any route (careers sites, ATS, email, LinkedIn). Full permission: accept privacy notices, consents, terms; create accounts when required; answer every required field. Check every typed field on the Review page against these rules first. Answers only from verified facts (`master.yaml`, `docs/personal-info.md`, mono's confirmations); a required answer with no supporting fact is answered truthfully (e.g. 0 or No), never invented, never a reason to wait. Never write a password into this repo, the Sheet or Telegram. | 2026-11-07 |
+| **Apply in the same run that finds the job**, never held for mono. If it must wait (e.g. Mac session parked/offline), Telegram mono at once: job, link, what it waits on. | 2026-11-08 |
+| **Hand off only for captcha/reCAPTCHA or a login wall needing mono's own credentials**, after trying every other route. Telegram the job, link and exact reason (e.g. "reCAPTCHA on submit"); mark `mono to send`. No hand-off without a stated reason. | 2026-11-07 |
+| **Email applications:** when the contact point is an email, send directly via the Gmail connector without asking, following all text rules here, attaching the closest track resume; then update the Sheet. | 2026-11-07 |
+| **Track C outreach is automatic** (replaces the 10-25 "no cold outreach" rule): every qualifying outreach company, including earlier uncontacted C leads in the Sheet and ledger, gets one short personalised email from mono's Gmail (as Mono Ruzi) to the company's own published hiring contact (careers/jobs address, contact form, or a founder/CTO address the company publishes), naming the dated signal and attaching the closest track resume. All text rules apply. One email per company; no automated follow-ups. Record as Applied; send Telegram "application submitted". | 2026-11-10 |
+| Name always **Mono Ruzi**; GitHub always **github.com/monoruz**. | 2026-10-25 |
+| Never state job-search criteria in application text: no pay minimums, payment routes (crypto, Estonian invoicing), sanctions, entity or eligibility conditions in answers, cover letters or summaries. | 2026-10-25 |
+| Location on forms: **Tehran, Iran**, plainly, no commentary; never conceal residence. No Iran option → **Yerevan, Armenia**. LinkedIn profile location stays Yerevan, Armenia. | 2026-11-07 |
+| **Track B (on-site, relocation, visa sponsorship): minimum US$4,000/month**; reject below. Remote keeps US$3,000 full-time / US$2,000 part-time (criteria). | 2026-11-07 |
+| Expected-salary field, only when asked: US$4,000/month for on-site/relocation/sponsorship jobs, converted at the current rate (e.g. AED 14,690 at the 3.6725 peg). Does not lift the no-criteria rule elsewhere. | 2026-11-07 |
+| Answer only what a field asks; leave optional fields and remarks blank. Answers only from `master.yaml`. | 2026-10-25 |
+| Personal fields (DOB, citizenship, marital status, children) from `docs/personal-info.md`, only when asked. | 2026-11-07 |
+| Latest track resumes (10-25): **backend**, **platform-sre**, **ai-llm**, in project files `resumes/`, saved on LinkedIn, and in `resumes/` of mono's jobs folder on the Mac. Pick the closest track. | 2026-10-25 |
+| **Always attach mono's custom PDF** (closest track, or tailored `jobs/<slug>/resume.pdf`). Never a platform profile instead ("apply with LinkedIn", Indeed/Himalayas/Wellfound/imported profile). Both offered → upload the PDF; profile-only → use any upload field; hand off with that reason only if no upload exists. | 2026-11-11 |
+| Never solve a captcha/reCAPTCHA; always mono's. | 2026-10-25 |
 
 ### Who sends which form
 
@@ -191,57 +166,64 @@ that has the Sheets connector imports them.
 | Teamtailor, Breezy, company careers sites | assistant, automatically | no captcha |
 | Ashby | mono | reCAPTCHA Enterprise |
 | Recruitee | mono | hCaptcha image challenge |
-| BambooHR (some) | mono | reCAPTCHA v2; may need a street address and postal code |
-| Workable | assistant from mono's Mac session; mono only if that is blocked too | Cloudflare blocks the cloud server (error 1015) |
-| Himalayas, LinkedIn | assistant (LinkedIn through the Chrome extension) | sign-in or account creation is allowed |
-| Forms with video answers | mono | a video of mono cannot be produced |
+| BambooHR (some) | mono | reCAPTCHA v2; may need street address and postal code |
+| Workable | assistant from mono's Mac session; mono if that is blocked too | Cloudflare blocks the cloud server (error 1015) |
+| Himalayas, LinkedIn | assistant (LinkedIn via Chrome extension) | sign-in or account creation allowed |
+| Forms with video answers | mono | a video of mono can't be produced |
 
-### Files (project files, not this repo)
+### Project files (not this repo)
 
-| File | Purpose |
-|---|---|
-| `applications/index.md` | Ledger: one row per lead, status `awaiting approval`, `mono to send`, submitted, dropped |
-| `applications/drafts.md` | Draft answers per application |
-| `applications/send-yourself.md` | Packs for the forms mono sends |
-| `resumes/` | General track resumes and PDFs |
-
-Re-read `index.md` and `drafts.md` just before each write; other sessions edit them.
+`applications/index.md` (ledger, one row per lead: `awaiting approval`, `mono to send`,
+submitted, dropped) · `applications/drafts.md` (draft answers) ·
+`applications/send-yourself.md` (packs for forms mono sends) · `resumes/` (track resumes
+and PDFs). Re-read `index.md` and `drafts.md` just before each write; other sessions edit them.
 
 ## 6. Employer emails
 
-| Rule |
-|---|
-| Employer emails (replies, interviews, rejections, offers) update the Applications tab: Status, Notes, date and next step; and Jobs or Companies when the email adds facts. |
-| Each email gets a drafted reply, written as Mono Ruzi, never mentioning the job-search criteria. **mono sends it; never send without mono's OK.** Application emails to an email contact point are the exception (section 5). |
-| **Rejection reason (mono, 2026-11-14).** Every rejection records a reason in the Status cell and in the Telegram message. Use the exact reason when the company states one (for example "salary expectation did not match"). Otherwise give the most likely reason, marked `likely` (for example `likely: seniority`, `likely: skills gap`, `likely: location or visa`, `likely: Iran/sanctions screen`, `likely: salary`), based on the role and what the email says. Never present a guess as stated. |
-| **Meeting link (mono, 2026-11-15).** Every interview or meeting keeps its time and joining link in two dedicated columns of the Applications and Iran Applications tabs: `Meeting time` (column N; the time in Tehran with UTC in brackets) and `Meeting link` (column O; the Google Meet, Zoom, Teams or booking URL from the invite). Fill both on every interview update, and keep the link there after the meeting. For a phone call or an invite without a link, write `phone (no link yet)` and replace it when a link arrives. |
-| **Interview reminder (mono, 2026-11-16).** Send mono a Telegram reminder one day before every interview or meeting, headed `⏰ Interview reminder: tomorrow`, with company, role and ID, interview type, date and time (Tehran and UTC), meeting link or address, and any guide or contact from the invite. The 4-hourly email check sends it when the start time is 20 to 24 hours away (columns N/O are the source); an interview booked with less notice gets its reminder at once, recorded as `reminder sent` in column N. |
-| **Reject reason column (mono, 2026-11-17).** The Applications and Iran Applications tabs carry a `Reject reason` column (P). Fill it on every rejection: `Stated: ...` with the company's own words when given, and `Likely: ...` for the probable cause (location or visa, level, skills gap, salary, Iran/sanctions screen). Withdrawals read `n/a: withdrawn by mono`. |
-| Most employer mail comes from Ashby (`no-reply@ashbyhq.com`) and Teamtailor (`*.teamtailor-mail.com`) senders. |
+- Employer emails (replies, interviews, rejections, offers) update Applications (Status,
+  Notes, date, next step), and Jobs/Companies when they add facts.
+- Each gets a drafted reply as Mono Ruzi, never mentioning criteria. **mono sends it;
+  never send without mono's OK.** Exception: application emails to an email contact (§5).
+- **Rejection reason (2026-11-14):** record in the Status cell and the Telegram message.
+  Use the company's exact reason when stated (e.g. "salary expectation did not match");
+  otherwise the most likely one marked `likely` (`likely: seniority`, `skills gap`,
+  `location or visa`, `Iran/sanctions screen`, `salary`), from the role and email. Never
+  present a guess as stated.
+- **Meeting columns (2026-11-15)**, Applications and Iran Applications tabs: `Meeting time`
+  (N; Tehran time with UTC in brackets) and `Meeting link` (O; Meet/Zoom/Teams/booking URL
+  from the invite). Fill both on every interview update; keep the link after the meeting.
+  Phone call or no link yet → `phone (no link yet)`, replaced when a link arrives.
+- **Interview reminder (2026-11-16):** Telegram one day before every interview/meeting,
+  headed `⏰ Interview reminder: tomorrow`: company, role and ID, interview type, date and
+  time (Tehran and UTC), link or address, any guide/contact from the invite. The 4-hourly
+  email check sends it when the start is 20-24 h away (source: N/O); booked with less
+  notice → send at once, record `reminder sent` in N.
+- **`Reject reason` column (2026-11-17)**, P in Applications and Iran Applications: fill on
+  every rejection: `Stated: ...` (company's words, when given) and `Likely: ...` (location or visa,
+  level, skills gap, salary, Iran/sanctions screen). Withdrawals: `n/a: withdrawn by mono`.
+- Most employer mail comes from Ashby (`no-reply@ashbyhq.com`) and Teamtailor
+  (`*.teamtailor-mail.com`).
 
 ## 7. Rendering in the cloud container
 
-`build/render.sh` produces no output in either headless mode inside the cloud container.
-There, render with Playwright `page.pdf()` and `preferCSSPageSize: true`, then check the
-page count as usual. On mono's Mac, `render.sh` remains the tool.
+`build/render.sh` outputs nothing in either headless mode there: use Playwright
+`page.pdf()` with `preferCSSPageSize: true`, then check page count. On mono's Mac,
+`render.sh` remains the tool.
 
-## 8. Telegram notifications
+## 8. Telegram notifications (mono, 2026-11-07)
 
-**Rule (mono, 2026-11-07): send a Telegram message for every job-search event.** Only the
-four events below count; repo, PR, CI and run-status activity is never sent. Send right
-after the event with `build/notify.sh <event> "<message>" [link]`.
+Only these four events; never repo, PR, CI or run-status activity. Send right after the
+event: `build/notify.sh <event> "<message>" [link]`.
 
-| # | Event | `<event>` | Sent by | Message contents |
-|---|---|---|---|---|
-| 1 | New job found | `job` | daily search, any search | Role, company, track, location, pay; 2-3 line description summary; company details (size, funding, HQ/entity, growth); listing link. One message per job. |
-| 2 | Application submitted | `applied` | whoever submits, right after the confirmation page | Company, role, application ID, platform, resume track. |
-| 3 | Company update | `reply` | email tracking, when an employer email arrives | Company, role, outcome (interview, accepted, rejected, other), next step and date. A rejection always carries a ❓ reason line: the exact stated reason, or the likely one marked `likely` (section 6). |
-| 4 | Pending applications | `pending` | daily search and application sessions, whenever the list changes | Count, then one line each: company, role, what is needed (mono's approval, or mono to send because of a captcha or sign-in). |
+| Event | `<event>` | Sent by | Contents |
+|---|---|---|---|
+| New job | `job` | any search | Role, company, track, location, pay; 2-3 line summary; company details (size, funding, HQ/entity, growth); listing link. One message per job. |
+| Application submitted | `applied` | submitter, right after confirmation | Company, role, application ID, platform, resume track |
+| Company update | `reply` | email tracking | Company, role, outcome (interview, accepted, rejected, other), next step and date. Rejections always carry a ❓ reason line (stated, or `likely`; §6) |
+| Pending applications | `pending` | search and application sessions, when the list changes | Count, then one line each: company, role, what is needed (approval, or mono to send for captcha/sign-in) |
 
-### Message templates
-
-The script adds the bold header (emoji + event name) and the 🔗 link line. The body is
-one bullet per line, each `• <emoji> <field>`; leave out a bullet whose value is unknown.
+The script adds the bold header (emoji + event name) and the 🔗 line. Body: one
+`• <emoji> <field>` per line; omit unknown fields.
 
 ```text
 🔎 New job
@@ -251,38 +233,30 @@ one bullet per line, each `• <emoji> <field>`; leave out a bullet whose value 
 • 📝 Runs Kubernetes on GCP; owns on-call, Terraform and the CI pipeline.
 • 📊 120 people · Series B $40M (2025) · HQ Berlin · headcount +18% in a year
 🔗 https://acme.io/jobs/123
-```
 
-```text
 ✅ Application submitted
 • 🏢 Acme, Platform SRE
 • 🆔 APP012 · Teamtailor
 • 📄 Resume: platform-sre
-```
 
-```text
 📩 Company update
 • 🏢 Acme, Platform SRE (APP012)
 • 🟢 Interview invited   (🔴 rejected · 🎉 offer · 🟡 other)
 • 📅 Next: 45-min call, 12 Nov 14:00 UTC
-```
 
-```text
 📩 Company update
 • 🏢 Foo, Senior SRE (APP034)
 • 🔴 Rejected (14 Nov)
 • ❓ Reason (likely): seniority; the role asks for staff-level ownership
-```
 
-```text
 ⏳ Pending applications
 • 🖐️ Foo, Backend Engineer: you send it (Ashby captcha)
 • ✍️ Bar, AI Engineer: answers need your OK
 • 📊 2 pending in total
 ```
 
-| Setup rule | Why |
+| Setup | Why |
 |---|---|
-| The bot token and chat id are the environment variables `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID` in the project's cloud environment (on the Mac, `~/.config/jobs/telegram.env`, chmod 600). | No token is ever committed to this repo (section 1). |
-| Never put personal details (DOB, citizenship, mono's email) in a message. | Telegram is outside the project. |
-| A missing token or failed send is reported once in the thread and never stops the run. | The script exits 0 on a failed send by design. |
+| Token and chat id in env `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID` (cloud env); on the Mac `~/.config/jobs/telegram.env`, chmod 600. | No token is ever committed (§1). |
+| No personal details (DOB, citizenship, mono's email) in messages. | Telegram is outside the project. |
+| Missing token or failed send: report once in the thread; never stop the run. | Script exits 0 on failed send by design. |

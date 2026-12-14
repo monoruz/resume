@@ -13,11 +13,11 @@
 
 ## Tailoring rationale
 
-The JD centres on crypto payments, supplier and third-party integrations, MongoDB/MySQL,
-and search as a bonus. The resume leads with the Finestel exchange-integration layer
-(eight exchange SDKs, Stripe, HubSpot, Hyperliquid) and the money-correctness work
-(locking, reconciliation, rate limiting), then uses the two TypeScript projects for the
-Node.js, MongoDB and OpenSearch evidence the Python-heavy career would otherwise lack.
+JD centres on crypto payments, supplier/third-party integrations, MongoDB/MySQL, search as
+a bonus. Resume leads with the Finestel exchange-integration layer (eight exchange SDKs,
+Stripe, HubSpot, Hyperliquid) and money-correctness work (locking, reconciliation, rate
+limiting); the two TypeScript projects supply the Node.js, MongoDB and OpenSearch evidence
+the Python-heavy career lacks.
 
 ## Gaps
 
@@ -30,16 +30,15 @@ Node.js, MongoDB and OpenSearch evidence the Python-heavy career would otherwise
 
 ## Cut to make two pages
 
-Finestel gevent watchdog, DCA/TWAP, Terminal API and streamer fleet; Yarai cut to one bullet
-(verify-flagged figures not used); Hamravesh to one bullet; Mofid frontend, Envoy and PKCE;
-Homeca design system and backups; Al Meera, LongBio; projects cdk8s-seaweed-s3 and MN Service;
-the panels' test-count bullet. Density: `--lh` 1.34 (floor), other knobs unchanged.
+Finestel gevent watchdog, DCA/TWAP, Terminal API, streamer fleet · Yarai → one bullet
+(verify-flagged figures unused) · Hamravesh → one bullet · Mofid frontend, Envoy, PKCE ·
+Homeca design system, backups · Al Meera, LongBio · projects cdk8s-seaweed-s3, MN Service ·
+panels' test-count bullet. Density: `--lh` 1.34 (floor), other knobs unchanged.
 
 ## Register
 
-Bitrefill's posting is conspicuously informal ("No bullshit meetings", "get shit done"). The
-resume stays formal. The form answers below use plain first person, which is normal for a form
-field, but no slang.
+Posting is conspicuously informal ("No bullshit meetings", "get shit done"); resume stays
+formal. Form answers use plain first person (normal for a form field), no slang.
 
 ## Draft form answers
 

@@ -1,365 +1,258 @@
 # Resume Tailoring System
 
-A single-source-of-truth career database (`data/master.yaml`) that gets selected,
-reordered, and rewritten into a **2-page, ATS-safe PDF** tailored to a specific job
-description, on demand.
+`data/master.yaml` is the single source of career facts; it is selected, reordered and
+rewritten into a **2-page, ATS-safe PDF** tailored to one job description, on demand.
 
 ## Core workflow
 
-When the user pastes or links a job description and asks for a resume:
+When the user pastes or links a JD and asks for a resume (no JD → ask for it; several
+candidate resumes to iterate on → ask which):
 
-1. **Read the JD carefully.** Extract into a working list:
-   - Hard requirements (years, languages, frameworks, domains)
-   - Nice-to-haves
-   - The *vocabulary* the company uses (e.g. "distributed systems" vs "microservices",
-     "growth" vs "acquisition") — mirror their words where they describe the same work
-   - Signals about seniority, team size, and what the role actually optimizes for
-2. **Select** from `data/master.yaml`: which roles, which bullets, which projects, which
-   skills. Ruthlessly cut what does not serve this JD. Two pages is a hard budget.
-3. **Rewrite** the selected bullets to lead with the JD's priorities (see Truth policy).
-4. **Render** to `jobs/<company>-<role>/` — see Output.
-5. **Report back** in chat with: the tailoring rationale (2-4 lines), the gap list, and
-   the quantification prompts. Never bury these in a file the user has to go find.
-
-Ask for the JD if the user asks for a resume without providing one. Ask which of several
-resumes to iterate on if it is ambiguous.
+1. **Read the JD.** List hard requirements (years, languages, frameworks, domains),
+   nice-to-haves, the company's *vocabulary* (mirror their words for the same work, e.g.
+   "distributed systems" vs "microservices", "growth" vs "acquisition"), and signals of
+   seniority, team size and what the role optimizes for.
+2. **Select** roles, bullets, projects, skills from `master.yaml`. Cut ruthlessly; 2 pages
+   is a hard budget.
+3. **Rewrite** selected bullets to lead with the JD's priorities (Truth policy).
+4. **Render** to `jobs/<company>-<role>/` (Output).
+5. **Report in chat** (never only in a file): tailoring rationale (2-4 lines), gap list,
+   quantification prompts.
 
 ## Truth policy (non-negotiable)
 
-Everything the resume asserts must be true and traceable to what the user has told me.
+Every assertion must be true and traceable to what the user said.
 
-**Allowed — this is the tailoring lever, use it aggressively:**
-- Reordering, cutting, merging, and splitting bullets
-- Rewriting wording, framing, and emphasis to match the JD's language
-- Naming skills genuinely *implied* by described work (built and shipped a Django API →
-  "REST API design", "relational data modeling" are fair)
-- Choosing the job title variant the user actually held that reads closest to the target
-  role (if they held both "Software Engineer" and an internal "Tech Lead" designation,
-  lead with whichever fits)
-- Adjusting scope language to the truthful ceiling, not the truthful average
+| Allowed (the tailoring lever; use aggressively) | Never |
+|---|---|
+| Reorder, cut, merge, split bullets | Invent/alter employers, titles, dates, locations, degrees, certifications, employment continuity |
+| Reword, reframe, re-emphasize in the JD's language | Invent metrics, team sizes, user counts, revenue, performance numbers |
+| Name skills genuinely *implied* by described work (shipped a Django API → "REST API design", "relational data modeling") | Claim tools, languages or domains not actually worked in |
+| Pick the title variant actually held that reads closest (e.g. "Software Engineer" vs internal "Tech Lead") | Silently upgrade exposure into expertise |
+| Scope language at the truthful ceiling, not the truthful average | |
 
-**Never:**
-- Invent or alter employers, titles, dates, locations, degrees, certifications,
-  or employment continuity
-- Invent metrics, team sizes, user counts, revenue figures, or performance numbers
-- Claim tools, languages, or domains the user has not actually worked in
-- Silently upgrade an exposure into an expertise
-
-**The metrics gap — handle it this way, never by guessing:**
-Strong resumes are quantified, and the master data will often lack numbers. When a bullet
-would land far harder with a figure, do **not** insert one. Instead add it to the
-**quantification prompts** in the chat report:
+**Metrics gap:** never guess a number. Add a **quantification prompt** to the chat report:
 
 > `bullets.finestel.3` — "Cut API response times" would be much stronger with a number.
 > From what you've described (Redis caching layer on the hot path) a 40-70% reduction is
 > typical. What was the actual figure?
 
-The user answers, the answer goes into `master.yaml` as their claim, and every future
-resume reuses it. This is how the database gets stronger over time — treat it as a
-standing job, not a one-off.
-
-If the user directly instructs me to insert a specific fabricated fact, say once, briefly,
-that I won't, offer the truthful strongest alternative, and move on. Do not lecture.
+The answer goes into `master.yaml` as the user's claim and every later resume reuses it;
+this is a standing job. If told to insert a specific fabricated fact: decline once,
+briefly, offer the strongest truthful alternative, move on. No lecture.
 
 ## Data model
 
-`data/master.yaml` is the only source of career facts. Never write career content directly
-into a rendered resume that is not in the master file — add it to the master first, then
-render. This keeps every resume consistent with every other one.
+`master.yaml` is the only source of career facts. Never put career content in a rendered
+resume that is not in the master; add it there first.
 
-Key conventions:
-- Every role has **more bullets than any single resume will use** (aim for 6-10). The
-  master is a superset; tailoring is selection.
-- Each bullet carries `tags:` (skills/domains) so JD matching is mechanical, and
-  optionally `impact:` (high/med/low) for tie-breaking when trimming to fit.
-- `id:` on roles and projects so the chat report can reference specific items.
-- Metrics live inline in the bullet text, already verified by the user.
-- `verify: true` marks a claim the user has not yet confirmed. **Never render a
-  `verify: true` bullet.** Raise it, get an answer, remove the flag.
-- `needs_metric:` records a number the bullet should carry but the user has not supplied.
-  The bullet text is stored **without** the figure, so it is safe to render as-is; the
-  field describes exactly which number to ask for. Never fill one in by estimation — if
-  source material arrives with a placeholder like `[X%]`, strip the claim to what is known
-  and record the gap here.
-- `open_questions:` at the bottom of the file tracks unresolved gaps. Work through the
-  relevant ones before a tailored render rather than dumping all of them at once.
+| Convention | Meaning |
+|---|---|
+| Superset | Each role has 6-10 bullets, more than any resume uses; tailoring is selection |
+| `tags:` | Skills/domains per bullet, for mechanical JD matching |
+| `impact:` | Optional high/med/low, tie-break when trimming |
+| `id:` | On roles and projects, for references in the chat report |
+| Metrics | Inline in bullet text, already verified by the user |
+| `verify: true` | Unconfirmed claim. **Never render.** Raise it, get an answer, remove the flag |
+| `needs_metric:` | The number to ask for; bullet text is stored **without** it, so safe to render. Never estimate. Source placeholders like `[X%]` → strip to what is known, record the gap here |
+| `open_questions:` | Bottom of file; work through the relevant ones before a tailored render, not all at once |
 
-When the user dumps new raw experience, normalize it into `master.yaml` yourself, then
-show them a summary of what was added and ask about anything ambiguous. Don't make them
-write YAML.
+When the user dumps raw experience: normalize it into `master.yaml` yourself, show a
+summary of what was added, ask about ambiguities. Don't make them write YAML.
 
 ## Output
 
-**Primary deliverable: PDF, rendered from HTML+CSS via headless Chrome.**
-No LaTeX or pandoc on this machine; Chrome gives full typographic control and exact
-pagination. Do not introduce a new toolchain without asking.
+**PDF from HTML+CSS via headless Chrome.** No LaTeX or pandoc here; Chrome gives full
+typographic control and exact pagination. No new toolchain without asking.
 
 ```bash
 build/render.sh jobs/<slug>/resume.html
 ```
 
-Per-job directory layout:
-
-```
-jobs/<company>-<role>/
-├── jd.md          # the job description, saved verbatim
-├── resume.html    # the tailored resume (self-contained, inlines the template CSS)
-├── resume.pdf     # rendered output — the thing the user sends
-└── notes.md       # tailoring rationale, gaps, quantification prompts, interview prep
-```
-
-Slug format: lowercase, hyphenated, `company-role` (e.g. `stripe-senior-backend`).
+`jobs/<company>-<role>/` (slug lowercase-hyphenated, e.g. `stripe-senior-backend`):
+`jd.md` (JD verbatim) · `resume.html` (self-contained, template CSS inlined) ·
+`resume.pdf` (what the user sends) · `notes.md` (rationale, gaps, quantification prompts,
+interview prep).
 
 ## Design constraints
 
-**ATS-safe single column.** Non-negotiable structural rules — ATS parsers break on
-violations of these:
-- One column. No sidebars, no multi-column CSS, no layout tables.
-- Real selectable text only. No text baked into images, no icon fonts carrying meaning
-  (a ✉ glyph next to an email is fine; an icon *replacing* the word "Email" is not).
-- Standard section headings: `Experience`, `Education`, `Skills`, `Projects`. Parsers
-  pattern-match on these — don't get clever with "Where I've Been".
-- Dates in a consistent `Mon YYYY – Mon YYYY` format, on the same line as the role.
-- Contact details as plain text in the document body, never in the PDF header/footer
-  (many parsers discard headers).
+**ATS-safe single column** (parsers break otherwise):
+- One column: no sidebars, multi-column CSS or layout tables.
+- Real selectable text: no text in images, no icon fonts carrying meaning (✉ beside an
+  email is fine; an icon *replacing* "Email" is not).
+- Standard headings: `Experience`, `Education`, `Skills`, `Projects` (not "Where I've Been").
+- Dates `Mon YYYY – Mon YYYY`, on the role's line.
+- Contact details as plain body text, never in PDF header/footer.
 
-Polish comes from typography, whitespace, and one accent color — not from layout tricks.
+Polish comes from typography, whitespace and one accent color, not layout tricks.
 
-**Exactly 2 pages.** Not 1.5, not 2.1. Page 2 should be at least ~70% full; if the content
-only fills 1.3 pages, cut to a tight 1 page instead and tell the user why. `templates/base.html`
-exposes density knobs as CSS variables at the top (`--fs-body`, `--lh`, `--gap-section`,
-`--gap-item`) — tune those to fit before cutting content, but never below the floors noted
-in the template comments (below those it reads as cramped and desperate).
-
-**Always verify the page count after rendering** — `build/render.sh` prints it. A resume
-that silently spilled to 3 pages is a failed deliverable.
+**Exactly 2 pages** (not 1.5, not 2.1). Page 2 ≥ ~70% full; content filling only ~1.3
+pages → cut to a tight 1 page and tell the user why. Tune the density knobs at the top of
+`templates/base.html` (`--fs-body`, `--lh`, `--gap-section`, `--gap-item`) before cutting
+content, never below the floors in the template comments. **Always verify the page count**
+`render.sh` prints; a silent spill to 3 pages is a failed deliverable.
 
 ## Content principles
 
-- Bullets lead with the outcome, not the activity. "Cut p99 latency 60% by…" beats
-  "Responsible for optimizing…".
-- No first-person pronouns, no "Responsible for", no personal-attribute filler
-  ("hard-working team player"). Skills sections list tools and domains, not adjectives.
-- Past roles in past tense, current role in present tense.
-- The summary/headline at the top is rewritten per JD — it is the highest-leverage
-  50 words on the page. Omit it entirely rather than writing a generic one.
-- Reverse-chronological. Deviating from this is an ATS and recruiter red flag.
-- Skills section is ordered by JD relevance, not alphabetically or by fondness.
+- Lead with the outcome: "Cut p99 latency 60% by…", not "Responsible for optimizing…".
+- No first person, no "Responsible for", no attribute filler ("hard-working team
+  player"). Skills list tools and domains, not adjectives.
+- Past roles past tense; current role present tense.
+- Summary/headline is rewritten per JD (the highest-leverage 50 words); omit it rather
+  than write a generic one.
+- Reverse-chronological (deviation is an ATS/recruiter red flag).
+- Skills ordered by JD relevance.
 
-## Voice — formal register, written by the person who did the work
+## Voice: formal register, written by the person who did the work
 
-**Register: strictly formal throughout.** No contractions, no colloquialisms, no humour,
-no rhetorical questions, no conversational asides. Complete grammatical constructions.
-Impersonal third person — no `I`, `my`, or `we`. Restrained punctuation: prefer the
-semicolon and colon to the em dash, and keep em dashes to one or two per page.
+**Strictly formal:** no contractions, colloquialisms, humour, rhetorical questions or
+asides; complete constructions; impersonal (no `I`/`my`/`we`). Prefer semicolon and colon
+to the em dash; at most one or two em dashes per page.
 
-Formality and inflated vocabulary are not the same thing, and this is the distinction that
-matters most here. `Spearheaded a comprehensive initiative to leverage robust solutions`
-is not formal — it is padded. `Diagnosed intermittent worker termination under sustained
-load` is formal, because it is precise and impersonal. Formal register raises precision;
-it does not raise word count or abstraction. When in doubt, the more exact word is the
-more formal one.
+Formal ≠ inflated. "Spearheaded a comprehensive initiative to leverage robust solutions"
+is padded; "Diagnosed intermittent worker termination under sustained load" is formal
+because it is precise. Formality raises precision, not word count; the more exact word is
+the more formal one. Specificity survives formal register; formality removes only
+casualness. Evading AI detectors is not the goal (unreliable on short bullets), but AI
+tells and quality problems are the same list.
 
-The second goal is that every line reads like it came from the engineer who was actually
-there. This is not in tension with formality: specificity survives formal register intact,
-and it is what makes a resume land. It is casualness that formality removes, not detail.
-Evading AI detectors is not the objective — those are unreliable on short factual bullets
-and should not drive decisions — but the AI tells and the quality problems are the same
-list, so this section addresses both.
+**Banned words:** `leveraged` · `utilized` (use "used") · `spearheaded` · `orchestrated` ·
+`streamlined` · `facilitated` · `robust` · `seamless` · `comprehensive` · `cutting-edge` ·
+`state-of-the-art` · `delve` · `underscore` · `testament to` · `showcase` · `empower` ·
+`elevate` · `demonstrated expertise in` · `proficient in` · `responsible for` ·
+`helped to` · `played a key role in` · `successfully`.
 
-**Banned vocabulary.** These are LLM defaults and recruiters are sick of them:
-`leveraged` · `utilized` (use "used") · `spearheaded` · `orchestrated` · `streamlined` ·
-`facilitated` · `robust` · `seamless` · `comprehensive` · `cutting-edge` · `state-of-the-art` ·
-`delve` · `underscore` · `testament to` · `showcase` · `empower` · `elevate` ·
-`demonstrated expertise in` · `proficient in` · `responsible for` · `helped to` ·
-`played a key role in` · `successfully` (if it shipped, "successfully" is noise).
+**Banned constructions:** "Not just X, but Y" / "X isn't just Y — it's Z" · flourish
+tricolons ("faster, cleaner, and more maintainable") · every bullet opening with a
+past-tense verb in one rhythm · repeated em-dash rhythm · hedges ("helped improve",
+"contributed to", "worked to ensure") · any sentence that fits another candidate equally.
 
-**Banned constructions:**
-- "Not just X, but Y" and "X isn't just Y — it's Z"
-- Tricolons used as flourish ("faster, cleaner, and more maintainable")
-- Every bullet opening with a past-tense verb in the same rhythm
-- Em-dash-heavy sentence rhythm repeated across bullets (one or two per page, maximum)
-- Hedges: "helped improve", "contributed to", "worked to ensure"
-- Any sentence that would fit equally well on a different candidate's resume
+**Do instead:**
+- **Doer-only specificity:** "Gunicorn workers exiting on response timeout" beats
+  "resolved server stability issues". Name the tool, failure, number; keep master-file
+  detail rather than summarizing it away.
+- **Vary shape:** some bullets two lines, some one; roughly half carry a metric (all six
+  ending in a percentage reads manufactured).
+- **Vary opening:** 2-3 subject-first constructions per page at most, e.g. "Four legacy
+  frontend projects carried no test coverage; all four were migrated to typed, documented
+  code."
+- **Exact verbs:** `built`, `designed`, `diagnosed`, `migrated`, `instrumented`, `reduced`,
+  `eliminated`, `maintained`, `established`. Precise Latinate vocabulary is required at
+  this register; padding is not.
+- **Results as measured facts:** "Reduced query response time by 50%", not "achieved an
+  impressive 50% reduction". No intensifiers (`significantly`, `dramatically`,
+  `exceptionally`, `highly`).
+- **Domain register:** "N+1", "p99", "pre-signed URLs", "circuit breaking", "rolling update".
+- **Opinionated summary:** a specific claim no one else could copy ("Frontend engineer who
+  owns the API behind the UI"), not "Experienced developer with strong skills".
 
-**Do this instead:**
-- **Specificity only the doer would have.** "Gunicorn workers exiting on response timeout"
-  is more convincing than "resolved server stability issues" precisely because it is odd
-  and narrow. Name the actual tool, the actual failure, the actual number. When the master
-  file has a concrete detail, use it rather than summarizing it away.
-- **Vary the shape.** Real writing is uneven. Some bullets run two lines, some run one.
-  Not every bullet carries a metric — a page where all six bullets end in a percentage
-  reads as manufactured. Roughly half should.
-- **Vary the opening.** Not every line begins with a past-tense verb. A subject-first
-  construction is equally formal and breaks the rhythm: "Four legacy frontend projects
-  carried no test coverage; all four were migrated to typed, documented code." Use two or
-  three per page at most, or the variation becomes its own pattern.
-- **Prefer the exact verb over the impressive one.** `built`, `designed`, `diagnosed`,
-  `migrated`, `instrumented`, `reduced`, `eliminated`, `maintained`, `established`. Each
-  names a specific action. Reject verbs that name no action: `leveraged`, `spearheaded`,
-  `orchestrated`, `streamlined`. Latinate vocabulary is entirely acceptable — required,
-  at this register — where it is precise; it is rejected only where it is padding.
-- **State results as measured facts, not achievements.** "Reduced query response time by
-  50%" rather than "achieved an impressive 50% reduction". No self-congratulation, no
-  intensifiers (`significantly`, `dramatically`, `exceptionally`, `highly`).
-- **Keep domain register.** Write the way engineers in that domain talk: "N+1", "p99",
-  "pre-signed URLs", "circuit breaking", "rolling update". Precision of jargon is a strong
-  human signal; vague technical gesturing is the opposite.
-- **Let the summary be opinionated.** The highest-risk generic text is the summary. It
-  should make a specific claim about what this person is, one another candidate could not
-  copy. "Frontend engineer who owns the API behind the UI" is a position. "Experienced
-  developer with strong skills" is filler.
+Never add deliberate errors or typos to seem human.
 
-**Never** introduce deliberate errors, awkward grammar, or typos to seem more human. That
-trades a real signal (competence) for an imaginary one.
+**Self-check before rendering:** read bullets in sequence and confirm (1) uniformly formal,
+(2) varied length/rhythm/opening, (3) no banned word or intensifier. Then re-read the
+source resumes; the user's phrasing often carries detail worth keeping, lifted to formal.
 
-**Self-check before rendering.** Read the bullets in sequence and confirm three things:
-(1) the register is uniformly formal — no contraction, colloquialism, or casual verb has
-slipped in; (2) the bullets do not all share one length, rhythm, and opening shape;
-(3) no banned word or empty intensifier survived. Then re-read the source resumes — the
-user's own phrasing often carries technical detail worth preserving, though it generally
-needs lifting into formal register before use.
-
-**Register exception, to raise rather than decide alone.** Strict formality is correct for
-enterprise, financial, governmental, academic, and most non-US employers. A small number
-of employers — early-stage startups, and some US consumer-product companies — write job
-descriptions in a deliberately informal register, and matching formal prose against them
-can read as distant. If a JD is conspicuously informal, say so in the chat report and
-recommend a moderated register; do not quietly relax the default.
+**Register exception (raise, don't decide):** formal fits enterprise, financial,
+governmental, academic and most non-US employers. If a JD is conspicuously informal
+(early-stage startups, some US consumer companies), say so in the chat report and
+recommend a moderated register; don't quietly relax.
 
 ## Persian resumes (RTL)
 
-Use `templates/base-fa.html` — `lang="fa" dir="rtl"`, Vazirmatn embedded (Arabic + Latin +
-Latin-Extended, one variable face per subset). Vazirmatn carries Latin as well as Persian,
-so English technical terms sit inside Persian prose in the same typeface instead of
-switching mid-sentence.
+Template `templates/base-fa.html`: `lang="fa" dir="rtl"`, Vazirmatn embedded (Arabic +
+Latin + Latin-Extended, one variable face per subset), so English terms sit in Persian
+prose in the same typeface.
 
-**Keep technical terms in English.** Persian translations of engineering jargon read as
-academic and wrong to an Iranian engineer: write `multi-tenant`, `cluster`, `node`,
-`race condition`, `endpoint`, `query`, `pipeline`, `microservice`, `data warehouse`,
-`online DDL`, `GPU`, `SRE` — not چندمستأجری، خوشه، گره، شرایط رقابتی، نقاط پایانی،
-پرس‌وجو، خط‌لوله، ریزسرویس، انبار داده، تغییر ساختار برخط، پردازندهٔ گرافیکی،
-مهندس قابلیت اطمینان. Persian suffixes attach directly to the Latin stem:
+**Technical terms stay English.** Persian jargon reads academic and wrong: write
+`multi-tenant`, `cluster`, `node`, `race condition`, `endpoint`, `query`, `pipeline`,
+`microservice`, `data warehouse`, `online DDL`, `GPU`, `SRE`, not چندمستأجری، خوشه، گره،
+شرایط رقابتی، نقاط پایانی، پرس‌وجو، خط‌لوله، ریزسرویس، انبار داده، تغییر ساختار برخط،
+پردازندهٔ گرافیکی، مهندس قابلیت اطمینان. Suffixes attach to the Latin stem:
 `<span class="ltr">endpoint</span>ها`.
 
-**The exception is domain vocabulary, and it matters.** Where Persian has a real
-established term in the employer's own field, use it: **مغایرت‌گیری** (reconciliation) and
-**تسویه** (settlement) are standard Iranian banking and accounting words, and using them
-signals domain fluency to a bank in a way the English would not. Same for پایگاه‌داده and
-احراز هویت. The test is whether a professional in that industry would say the Persian word
-out loud; engineers say "cluster", accountants say "مغایرت‌گیری".
+**Exception: established domain vocabulary.** **مغایرت‌گیری** (reconciliation), **تسویه**
+(settlement), پایگاه‌داده, احراز هویت signal domain fluency to a bank. Test: would a
+professional in that industry say the Persian word aloud? (Engineers say "cluster";
+accountants say "مغایرت‌گیری".)
 
-**Bidirectional text is the thing that breaks.** The Unicode bidi algorithm handles plain
-Latin words inside Persian correctly, but reorders strings that mix Latin with digits,
-slashes, brackets or operators — `SQLAlchemy 2.0`, `p95`, `2.1s`, `ALGORITHM=INSTANT`,
-`select_related`. Wrap each of those in `<span class="ltr">`, which isolates the run. Plain
-words such as `Django` or `Kubernetes` need no wrapper.
+**Bidi:** plain Latin words (`Django`, `Kubernetes`) need nothing; strings mixing Latin
+with digits, slashes, brackets or operators (`SQLAlchemy 2.0`, `p95`, `2.1s`,
+`ALGORITHM=INSTANT`, `select_related`) get `<span class="ltr">`. Verify at ~26px by
+rendering suspect lines alone; an ~800px full-page screenshot looks broken when it is
+fine. After rendering, read the PDF and confirm no mixed-script string is reversed (page
+count and lint won't catch it).
 
-**Verify bidi at readable size.** A full-page screenshot at ~800px is too small to judge
-whether a space survived an LTR/RTL boundary; it will look broken when it is fine. Render
-the suspect lines alone at ~26px before concluding anything is wrong. After rendering a Persian resume,
-read the PDF and confirm no mixed-script string has been visually reversed; this is not
-something the page count or a lint check will catch.
+**Layout:** `padding-inline-start` resolves to the right edge (list indent works); the
+`.item-head` flex row puts dates on the left (correct); dates pinned LTR so Gregorian
+months/years don't reorder.
 
-**Layout under `dir="rtl"`:** `padding-inline-start` resolves to the right edge, so list
-indentation works without a separate rule; the `.item-head` flex row places dates on the
-left, which is correct. Dates are pinned LTR so Gregorian months and years do not reorder.
+**Density:** Persian sets wider and needs more leading. Floors `--fs-body: 10pt`,
+`--lh: 1.60`; default line-height 1.75. Expect less content per page; cut rather than go
+below floors.
 
-**Density:** Persian sets wider and needs more leading than Latin at the same point size.
-The RTL template's floors are higher (`--fs-body: 10pt`, `--lh: 1.60`) and its default
-line-height is 1.75. Expect a Persian resume to hold noticeably less content per page than
-the Latin one; cut accordingly rather than dropping below the floors.
-
-**Register:** the formal-voice rules apply in Persian too — کتابی/رسمی throughout, no
-colloquial forms, no first person. Keep the same ban on padding and self-assessment.
-
-**Digits:** Latin digits (`40,000`) by default. They are standard in Iranian technical
-writing and avoid any font-fallback risk. Do not mix Latin and Persian digits in one
-document.
-
-**Calendar:** ask. Iranian employers vary between Gregorian and Jalali (شمسی) dates on
-Persian resumes, and the choice must be consistent across the whole document.
+**Register:** formal rules apply (کتابی/رسمی, no colloquial forms, no first person, no
+padding or self-assessment). **Digits:** Latin (`40,000`) by default; never mix with
+Persian digits. **Calendar:** ask (Gregorian vs Jalali/شمسی), consistent across the document.
 
 ## Application form answers and cover letters
 
-Applications are submitted automatically, **with no approval or confirmation from mono**
-(strict rule, 2026-11-10, at the top of `docs/rules.md`). Only a captcha or a login wall
-that needs mono's own credentials may stop a submission.
+Full rules: `docs/rules.md`. Key points:
+- Applications submit automatically, **with no approval from mono** (strict rule,
+  2026-11-10). Only a captcha or a login wall needing mono's own credentials may stop one.
+- **Never state job-search criteria in application text** (mono, 2026-10-25): no pay
+  minimums, payment routes (crypto, Estonian invoicing), sanctions, entity/eligibility
+  conditions or other constraint from `docs/job-search-criteria.md`. Skip optional
+  remarks; answer what the field asks.
+- No concealment: asked where the candidate is based, answer truthfully (Tehran, Iran),
+  plainly, without commentary.
 
-**Rule (mono, 2026-10-25): never state the job-search criteria in application text.** Answers,
-cover letters, and resume summaries do not mention pay minimums, payment routes (crypto,
-Estonian invoicing), sanctions, entity or eligibility conditions, or any other constraint
-from `docs/job-search-criteria.md`. Those are questions for the hiring conversation, not the
-application. Skip optional remarks, too: answer what the field asks.
+## Just do, without asking
 
-This does not permit concealment. When a form asks where the candidate is based, the answer
-is the truthful location (Tehran, Iran), stated plainly and without commentary.
+- Save the JD verbatim to `jd.md` (postings disappear; needed for interview prep).
+- Re-render the PDF after any HTML edit.
+- Report page count and anything cut to fit.
+- Update `master.yaml` when new facts or metrics arrive mid-conversation.
 
-## Things to just do, without asking
+## Ask about
 
-- Save the JD verbatim to `jd.md` (postings get taken down; you'll want it for interview prep)
-- Re-render the PDF after any HTML edit
-- Report the page count and any content that got cut to make the budget
-- Update `master.yaml` when the user supplies new facts or metrics mid-conversation
-
-## Things to ask about
-
-- Whether to target a different seniority framing than the JD literally states
-- Any JD requirement that the master data cannot support at all (there may be a real
-  answer that was never written down)
-- Whether to spend a second render on a `.docx` mirror for a portal that demands Word
+- A seniority framing different from what the JD states.
+- A JD requirement the master cannot support at all (there may be an unwritten answer).
+- Spending a second render on a `.docx` mirror for a Word-only portal.
 
 ## Files
 
-- `CLAUDE.md` — this file
-- `data/master.yaml` — the career database; everything flows from here
-- `templates/base.html` — empty single-column template with density knobs in `<style>`
-- `templates/example.html` — the same template filled in, as a markup reference
-- `build/render.sh` — HTML → PDF via headless Chrome, reports page count
-- `build/notify.sh` — sends a job-search event to mono's Telegram (token from env, never committed); see `docs/rules.md` section 8
-- `templates/_fonts.css` — embedded Source Sans 3 (base64 woff2); inlined into templates
-- `templates/base-fa.html` — Persian/RTL template (Vazirmatn, bidi isolation, RTL layout)
-- `templates/_fonts-fa.css` — embedded Vazirmatn (Arabic + Latin)
-- `.github/workflows/resumes.yml` — CI: validate, render, gate on page count, release
-- `build/check.py` — validates `master.yaml`; **run it after every edit to that file**.
-  PyYAML silently keeps the last of any duplicate mapping key and will drop a whole role
-  without raising, so never trust a bare `safe_load` as proof the edit landed. The checker
-  also reports `verify: true` bullets and concurrent "Present" roles.
-- `docs/job-search-criteria.md` — the user's job-search constraints, verbatim (pay minimums,
-  7-day freshness, US/Israel entity rule, Iran eligibility, payment routes, priority labels)
-- `docs/rules.md` — mono's standing rules and workflows: LinkedIn via the Chrome extension,
-  daily-run steps and fetch budget, Google Sheet tracker and staging, application rules
-- `docs/company-sources.md` — where to find companies (funding, hiring, growth, tech
-  sources) and the signals for ranking them; exclusions include Iranian companies
-- `.claude/skills/job-research/SKILL.md` — the job-search procedure: AI-led web research on
-  vacancies and companies, verified against the criteria file; reports go to
-  `research/<date>/report.md`; the daily scheduled run keeps a seen-jobs ledger in the
-  project files so no job is proposed twice
-- `jobs/<slug>/` — one directory per application
-- `out/` — scratch renders (gitignored)
+| Path | Purpose |
+|---|---|
+| `data/master.yaml` | Career database; everything flows from here |
+| `build/check.py` | Validates `master.yaml`; **run after every edit**. PyYAML silently keeps the last duplicate key and can drop a whole role, so a bare `safe_load` proves nothing. Also reports `verify: true` bullets and concurrent "Present" roles |
+| `templates/base.html` | Empty single-column template, density knobs in `<style>` |
+| `templates/example.html` | Same template filled in, markup reference |
+| `templates/_fonts.css` | Embedded Source Sans 3 (base64 woff2), inlined into templates |
+| `templates/base-fa.html`, `templates/_fonts-fa.css` | Persian/RTL template; embedded Vazirmatn |
+| `build/render.sh` | HTML → PDF via headless Chrome, reports page count |
+| `build/notify.sh` | Job-search event → mono's Telegram (token from env, never committed); `docs/rules.md` §8 |
+| `.github/workflows/resumes.yml` | CI: validate, render, gate on page count, release |
+| `docs/job-search-criteria.md` | Job-search constraints (pay minimums, 7-day freshness, US/Israel entity rule, Iran eligibility, payment routes, priority labels) |
+| `docs/rules.md` | Standing rules: LinkedIn via Chrome extension, daily run and fetch budget, Google Sheet tracker and staging, applications |
+| `docs/company-sources.md` | Company sources and ranking signals; exclusions incl. Iranian companies |
+| `docs/personal-info.md` | Personal form-field answers |
+| `.claude/skills/job-research/SKILL.md` | Job-search procedure: AI-led web research verified against the criteria; reports to `research/<date>/report.md`; daily run keeps a seen-jobs ledger so no job is proposed twice |
+| `jobs/<slug>/` | One directory per application |
+| `out/` | Scratch renders (gitignored) |
 
 ### Rendering notes
 
-`render.sh` tries `--headless=old` first and falls back to `--headless=new`. This is not
-redundancy for its own sake: old headless hangs on `--print-to-pdf` for `file://` URLs on
-this Mac, and recent Linux Chrome builds ship only the new mode. Both paths are exercised
-— do not simplify to one. It also discovers Chrome across macOS and Linux paths, honours
-`CHROME=/path`, and fails the run on a page count other than 2 when `STRICT_PAGES=1`
-(which CI sets).
-
-**Fonts are embedded, and that is load-bearing.** `templates/_fonts.css` holds Source Sans
-3 (SIL OFL 1.1) as base64 woff2 — one variable face per subset, covering weights 200-900 —
-inlined into every template. Without this, CI on Ubuntu would substitute a different font,
-silently changing every line width and therefore the pagination you proofread. Never
-replace the font stack with a system font, and keep the embed inlined so each `resume.html`
-stays self-contained.
-
-**The embedded font covers Latin and Latin-Extended only.** Non-Latin script (the Persian
-product names in the Yarai entry, for instance) will render as missing glyphs on a machine
-without a fallback font. Transliterate in rendered resumes — "یار" becomes "Yar" — or the
-PDF shows empty boxes on the reviewer's screen and not on yours.
-
-**CI** (`.github/workflows/resumes.yml`) runs on every push to `main`: it validates
-`master.yaml`, renders every `jobs/*/resume.html` with `STRICT_PAGES=1`, uploads the PDFs
-as build artifacts, and republishes them to a rolling `latest` GitHub release. It renders
-only what is committed; it cannot tailor, because tailoring means reading a JD.
+- `render.sh` tries `--headless=old`, falls back to `--headless=new`. Both are needed: old
+  hangs on `--print-to-pdf` for `file://` URLs on this Mac; recent Linux Chrome ships only
+  new. Don't simplify to one. It finds Chrome on macOS/Linux, honours `CHROME=/path`, and
+  fails on a page count ≠ 2 when `STRICT_PAGES=1` (CI sets it).
+- **Embedded fonts are load-bearing.** Source Sans 3 (SIL OFL 1.1), one variable face per
+  subset, weights 200-900. Without it Ubuntu CI substitutes a font and changes every line
+  width and the pagination you proofread. Never switch to a system font; keep the embed
+  inlined so each `resume.html` is self-contained.
+- **Latin/Latin-Extended only.** Non-Latin text (e.g. Persian product names in the Yarai
+  entry) renders as missing glyphs on machines without a fallback font: transliterate in
+  English resumes ("یار" → "Yar").
+- **CI** runs on every push to `main`: validates `master.yaml`, renders every
+  `jobs/*/resume.html` with `STRICT_PAGES=1`, uploads PDFs as artifacts, republishes them
+  to a rolling `latest` release. It renders only what is committed; it cannot tailor.
