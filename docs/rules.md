@@ -38,6 +38,14 @@
 > | 4.5 | Anything else (login to an account mono already has, an upload no route accepts, a refused send, a question no fact or repository answers) | Put it in the mono queue with the link, the exact reason and the single action left | mono queue |
 > | 4.6 | Loop | After each fix, retry that application from the step it stopped at. Repeat stage 4 until every lead is in a final state: **submitted**, **skipped by rule** (video-answer form, entity, criteria) or **mono queue with its exact reason**. At most 3 attempts per blocker, so a run cannot loop forever. The next run retries every still-fresh mono-queue lead first | |
 >
+> **Never stop (mono, 2026-12-19).** A run never ends its turn, pauses or waits for mono's reply while any lead or
+> source is still open. A step only mono can do (captcha, password, native file picker) goes to the mono queue with
+> its link and single action, and the run carries on at once with every other lead and source; it returns to that
+> lead only after mono has acted. The run ends only when every lead and source has a final state.
+> Platform CVs: upload the right track CV once to each ATS profile (JOIN, Ashby, Workable, LinkedIn) so later
+> applications select the stored file without the file picker, and never submit a stored platform CV without
+> reading it first (JOIN held an old CV with a wrong Homeca title on 2026-12-19).
+>
 > **Always submit (mono, 2026-12-19).** "Wrong apply is allowed but stuck one is not." Never
 > ask mono for confirmation and never stop before the submit button: tick every required
 > radio button, checkbox and consent, then press submit. A form that asks applicants not
