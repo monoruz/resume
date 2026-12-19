@@ -1,5 +1,47 @@
 # Standing rules and workflows
 
+> ## STRICT RULE: search-to-apply flow, in this order (mono, 2026-12-19)
+>
+> Every job-search run follows these four stages in order, and no stage is skipped. Every
+> rule below this block still applies inside its stage (entity check, criteria filter,
+> search protocol, no confirmation, truthful answers, never stating the criteria).
+>
+> | Stage | What happens | Leaves the stage when |
+> |---|---|---|
+> | **1. Search** | Search every due source under the Search Execution Protocol (section 2a) and the run card | every due source is searched or logged with a reason |
+> | **2. Evaluate** | Check each listing against every filter rule and the entity check; rank H1/H2/H3; judge the search with the gate below | the gate passes, or the loop limit is reached |
+> | **3. Apply** | Apply to every qualifying lead, H1 first, with a tailored resume | every qualifying lead has had one attempt |
+> | **4. Resolve** | For each application that did not complete, record the exact reason and resolve it with the table below, then retry; loop | every lead is in a final state |
+>
+> **Stage 2 gate.** The search is satisfying only when all three hold:
+>
+> | # | Check | When it fails |
+> |---|---|---|
+> | G1 | Every due source is complete, or blocked for a reason a retry cannot fix (Mac offline, site down, login wall) | go back to stage 1 for the incomplete sources: next page, the missing query groups, a fresh fetch (Greenhouse API or `?content=true` for stale caches) |
+> | G2 | Every discovered listing has a result: qualifying, excluded with a reason, or unverified with the one missing check named | go back to stage 1 to open the original posting or the entity source for each open listing |
+> | G3 | At least one verified qualifying lead | go back to stage 1 with wider searches *inside the rules*: the next tier's sources, more track T boards, more query wording. Never relax a filter rule to pass this check |
+>
+> Loop limit: at most **3 rounds** of stage 1 to 2 per run, bounded by the fetch budget
+> (waves, section 2b). After the third round go to stage 3 with what qualified, and report the
+> failed gate checks in the coverage report. Zero qualifying leads after three rounds is an
+> acceptable, reported result; a padded result is not.
+>
+> **Stage 4 resolution table.** Each incomplete application gets its blocker written to
+> Applications (Notes) and is handled by the first row that fits:
+>
+> | # | Blocker | Action | Final state if it still fails |
+> |---|---|---|---|
+> | 4.1 | Sign-up or account creation | Create the account at once with mono's application email (2026-12-12 rule). Read verification links and emailed codes through Gmail. Where a password is required, set a new random one for that account only, never written to the repo, Sheet, Telegram or project files; later access is through the site's email reset. Then continue the form | mono queue: "sign-up refused: <exact error>" |
+> | 4.2 | JavaScript challenge, captcha, reCAPTCHA, hCaptcha, Turnstile | Do not solve, bypass or automate the challenge. Try the legitimate routes in order: (a) reopen the form in mono's signed-in built-in browser on the Mac and let the site's own check finish; (b) apply through another route the company publishes for the same job (careers email, another ATS link, "mail your documents to" address). | mono queue: "captcha on <step>", with the link and the prefilled answers |
+> | 4.3 | Personal question (eligibility, work rights, citizenship, sponsorship, relocation, notice, availability, demographics) | Answer from `docs/personal-info.md`, `job-scan/answer-bank.md`, the standing answers in the run card and facts mono has confirmed. When no fact states it directly, give the answer those facts imply (an Iranian citizen with no EU permit needs sponsorship for an EU role: "Yes, sponsorship required"). Never claim a work permit, licence, clearance, degree or right that no fact supports; with no supporting fact, the truthful default stays (0 / No). Write each inferred answer to Applications (Notes) and add the question to the answer bank's Open list | mono queue only if the question cannot be answered truthfully at all |
+> | 4.4 | Question about job background (experience, projects, a technology, code samples) | Answer from `data/master.yaml` first, then from mono's public repositories at **github.com/monoruz** (README, code, commit history), naming the repository. Only what the repository shows: no invented scope, users, metrics or roles. Add each repo-sourced fact to the answer bank with the repository link | mono queue: "needs your answer: <question>" |
+> | 4.5 | Anything else (login to an account mono already has, an upload no route accepts, a refused send, a question no fact or repository answers) | Put it in the mono queue with the link, the exact reason and the single action left | mono queue |
+> | 4.6 | Loop | After each fix, retry that application from the step it stopped at. Repeat stage 4 until every lead is in a final state: **submitted**, **skipped by rule** (video / no-AI form, entity, criteria) or **mono queue with its exact reason**. At most 3 attempts per blocker, so a run cannot loop forever. The next run retries every still-fresh mono-queue lead first | |
+>
+> The mono queue goes out as one Telegram message at the end of the run (A3, section 2c).
+> Stage 3 and stage 4 never wait for mono's approval (rule below).
+
+
 > ## STRICT RULE: never ask for approval to apply (mono, 2026-11-10)
 >
 > **Never ask mono for approval, confirmation or a "yes" before applying to a job.** This
@@ -242,7 +284,7 @@ freshness.
 | S2 | **Entity cache.** A sourced entity in `target-companies.md` or Companies!M is reused when the posting names no other entity. | base prompt |
 | R1 | **Track B3 trial** (Asia-Pacific, mainland China via English careers pages, Hong Kong, South America) for one 6-run cycle, then kept or dropped by yield. | `tracks/B3.txt`, `sources.md` |
 | A1 | **Answer bank.** Essay and screening answers come from `job-scan/answer-bank.md` (facts from mono only). A missing fact is answered truthfully and briefly and added to its Open list. | project files |
-| A2 | Email verification links are read with the Gmail connector and opened in the browser. Passwords and one-time codes are never typed by the assistant. | run card |
+| A2 | Email verification links and emailed codes are read with the Gmail connector and used in the browser. The passwords of accounts mono already has, and codes sent to mono's phone, are never typed by the assistant; a new account created by a run gets its own random password (stage 4.1 at the top of this file). | run card |
 | A3 | **One mono queue per run.** Everything that truly needs mono (captcha, sign-in, a missing fact) goes into one Telegram message at the end of the run, each item prefilled with its link and the single action left. | run card |
 | M1 | Applications column Q **Stage reached** (0 not sent, 1 sent/in review/rejected at screen, 2 recruiter contact or assessment, 3 interview, 4 final interview, 5 offer) is set on every change; the run report includes the funnel. | Sheet |
 
@@ -357,7 +399,7 @@ that has the Sheets connector imports them.
 | **Apply automatically (mono, 2026-11-07).** Every application that passes the criteria and the HQ/entity check at the top of this file is submitted without asking mono, on any route: company careers sites, ATS forms, email, LinkedIn. Use full permission: accept privacy notices, consents and terms, create an account when a form requires one, and answer every required field. Before submitting, check every typed field on the Review page against these rules. Answers come only from verified facts (`data/master.yaml`, `docs/personal-info.md`, what mono has confirmed); a required answer that no verified fact supports is answered truthfully (for example 0 or No), never invented and never a reason to wait. Never write a password into this repo, the Sheet or a Telegram message. | 2026-11-07 |
 | **Sign up on any job platform without asking (mono, 2026-12-12).** "You are allowed to signup on any job apply platform. Do not wait for my approval." Create an account on any ATS, job board or application platform (JOIN, Workable, Personio, Teamtailor and the like) whenever an application needs one, using mono's application email, and continue the application in the same run. A sign-up or account-creation step is never a reason to stop or hand off; only a captcha, or a login that needs mono's own existing credentials (for example a Google sign-in), may stop it. Never write a password into this repo, the Sheet or a Telegram message. | 2026-12-12 |
 | **Apply as soon as the job is found (mono, 2026-11-08).** A qualifying A or B vacancy is applied to in the same run that finds it. It is never held until mono writes in a thread. If the application has to wait (for example the session on mono's Mac is parked or offline), send mono a Telegram message right away with the job, the link and what it is waiting on. | 2026-11-08 |
-| **Hand off to mono only for a captcha or reCAPTCHA, or a login wall that needs mono's own credentials.** Try every other route first. When stuck, send mono a Telegram message naming the job, the link and the exact reason (for example "reCAPTCHA on submit"), and mark the application `mono to send`. A hand-off without a stated reason is not allowed. | 2026-11-07 |
+| **Hand off to mono only for a captcha or reCAPTCHA, or a login wall that needs mono's own credentials.** Try every other route first, in the order of stage 4 of the search-to-apply flow at the top of this file (2026-12-19). When stuck, send mono a Telegram message naming the job, the link and the exact reason (for example "reCAPTCHA on submit"), and mark the application `mono to send`. A hand-off without a stated reason is not allowed. | 2026-11-07 |
 | **Email applications.** When a company's contact point in the Applications tab is an email address, send the application to it directly through the Gmail connector, without asking mono first. The email follows every application text rule here (Mono Ruzi, github.com/monoruz, truthful location, no criteria) and attaches the closest track resume. Then update the Sheet as for any successful application. | 2026-11-07 |
 | **Outreach (track C) is automatic (mono, 2026-11-10).** Every qualifying outreach company gets mono's resume, fully automated with no approval, in the same run that finds it. This also covers every earlier C lead in the Sheet that has not yet been contacted. Send one short, personalised email from mono's Gmail (as Mono Ruzi) to the company's own published contact for hiring (careers or jobs address, contact form, or a founder or CTO address the company itself publishes), naming the dated signal that prompted it and attaching the closest track resume. All application text rules apply. One email per company, plus at most one follow-up (section 2c, D3). Then record it in the Applications tab as Applied and send the Telegram "application submitted" message. This replaces the 2026-10-25 "no cold outreach" rule. | 2026-11-10 |
 | The name is always **Mono Ruzi**; the GitHub link is always **github.com/monoruz**. | 2026-10-25 |
