@@ -45,6 +45,9 @@
 > Platform CVs: upload the right track CV once to each ATS profile (JOIN, Ashby, Workable, LinkedIn) so later
 > applications select the stored file without the file picker, and never submit a stored platform CV without
 > reading it first (JOIN held an old CV with a wrong Homeca title on 2026-12-19).
+> A CV upload is never handed to mono (mono, 2026-12-19: "uploading the resume violates my rule"). When a form's file
+> picker cannot be driven, use cloud Playwright `setInputFiles`; if that hits a captcha, email the application with
+> the PDF to the company's published careers or contact address and record the route.
 >
 > **Always submit (mono, 2026-12-19).** "Wrong apply is allowed but stuck one is not." Never
 > ask mono for confirmation and never stop before the submit button: tick every required
