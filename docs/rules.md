@@ -36,7 +36,16 @@
 > | 4.3 | Personal question (eligibility, work rights, citizenship, sponsorship, relocation, notice, availability, demographics) | Answer from `docs/personal-info.md`, `job-scan/answer-bank.md`, the standing answers in the run card and facts mono has confirmed. When no fact states it directly, give the answer those facts imply (an Iranian citizen with no EU permit needs sponsorship for an EU role: "Yes, sponsorship required"). Never claim a work permit, licence, clearance, degree or right that no fact supports; with no supporting fact, the truthful default stays (0 / No). Write each inferred answer to Applications (Notes) and add the question to the answer bank's Open list | mono queue only if the question cannot be answered truthfully at all |
 > | 4.4 | Question about job background (experience, projects, a technology, code samples) | Answer from `data/master.yaml` first, then from mono's public repositories at **github.com/monoruz** (README, code, commit history), naming the repository. Only what the repository shows: no invented scope, users, metrics or roles. Add each repo-sourced fact to the answer bank with the repository link | mono queue: "needs your answer: <question>" |
 > | 4.5 | Anything else (login to an account mono already has, an upload no route accepts, a refused send, a question no fact or repository answers) | Put it in the mono queue with the link, the exact reason and the single action left | mono queue |
-> | 4.6 | Loop | After each fix, retry that application from the step it stopped at. Repeat stage 4 until every lead is in a final state: **submitted**, **skipped by rule** (video / no-AI form, entity, criteria) or **mono queue with its exact reason**. At most 3 attempts per blocker, so a run cannot loop forever. The next run retries every still-fresh mono-queue lead first | |
+> | 4.6 | Loop | After each fix, retry that application from the step it stopped at. Repeat stage 4 until every lead is in a final state: **submitted**, **skipped by rule** (video-answer form, entity, criteria) or **mono queue with its exact reason**. At most 3 attempts per blocker, so a run cannot loop forever. The next run retries every still-fresh mono-queue lead first | |
+>
+> **Always submit (mono, 2026-12-19).** "Wrong apply is allowed but stuck one is not." Never
+> ask mono for confirmation and never stop before the submit button: tick every required
+> radio button, checkbox and consent, then press submit. A form that asks applicants not
+> to use AI is filled and submitted like any other (this replaces D6's no-AI skip). The one
+> box that is not ticked is a certification that the answers were not written with AI,
+> because that statement would be false: where such a box is required to submit, the job
+> goes to the mono queue with its link and "no-AI certification required". Forms that
+> need a video answer stay skipped (a video of mono cannot be produced).
 >
 > The mono queue goes out as one Telegram message at the end of the run (A3, section 2c).
 > Stage 3 and stage 4 never wait for mono's approval (rule below).
@@ -279,7 +288,7 @@ freshness.
 | D3 | **One follow-up email** 7-10 days after an application or outreach email with no reply, to a recruiter or careers address the company publishes or that wrote to mono. Never a second one. | run card |
 | D4 | **Yield rule for sources.** At the end of each 6-run cycle, a tier-1 or tier-2 source with no qualifying lead moves down one tier; a tier-3 source with none in two cycles is dropped. remote3.co dropped 2026-12-14. | `job-scan/sources.md` |
 | D5 | The Mac step uses the Claude desktop app's built-in browser (mono signed in to LinkedIn and Google once) through the run's linked device; Remote Control is only the fallback. | run card, section 2 |
-| D6 | Forms that require video answers or ask applicants not to use AI are skipped and logged, not handed to mono. | section 5 |
+| D6 | Forms that require video answers are skipped and logged, not handed to mono. (The no-AI-request skip was removed on 2026-12-19: those forms are filled and submitted; see "Always submit" at the top.) | section 5 |
 | S1 | **Company-first track T.** `job-scan/target-companies.md` lists non-US/non-Israeli employers with a cached, sourced entity; every run reads 20 of their boards and adds 10 researched companies until the list holds 150. | `track-prompts/tracks/T.txt` |
 | S2 | **Entity cache.** A sourced entity in `target-companies.md` or Companies!M is reused when the posting names no other entity. | base prompt |
 | R1 | **Track B3 trial** (Asia-Pacific, mainland China via English careers pages, Hong Kong, South America) for one 6-run cycle, then kept or dropped by yield. | `tracks/B3.txt`, `sources.md` |
@@ -424,7 +433,8 @@ that has the Sheets connector imports them.
 | BambooHR (some) | mono | reCAPTCHA v2; may need a street address and postal code |
 | Workable | assistant from mono's Mac session; mono only if that is blocked too | Cloudflare blocks the cloud server (error 1015) |
 | Himalayas, LinkedIn | assistant (LinkedIn through the Chrome extension) | sign-in or account creation is allowed |
-| Forms with video answers or a "do not use AI" request | nobody: skipped and logged `skipped: video / no-AI form` (D6, 2026-12-14) | a video of mono cannot be produced |
+| Forms with video answers | nobody: skipped and logged `skipped: video form` (D6, 2026-12-14) | a video of mono cannot be produced |
+| Forms that ask applicants not to use AI | assistant, automatically (2026-12-19) | always submit; only a required "not written with AI" certification box goes to the mono queue |
 
 ### Files (project files, not this repo)
 

@@ -291,7 +291,9 @@ Every run follows the **strict search-to-apply flow** (mono, 2026-12-19, top of
 3 apply, 4 resolve each incomplete application by its blocker (sign up, captcha route,
 personal question from known facts, background question from `master.yaml` and
 github.com/monoruz, otherwise the mono queue) and retry until every lead is final.
-Captchas are never solved or bypassed.
+Captchas are never solved or bypassed. Every form is submitted without asking ("wrong apply
+is allowed, stuck is not"), including forms that ask applicants not to use AI; only a
+required "not written with AI" certification box is left for mono.
 
 **Rule (mono, 2026-10-25): never state the job-search criteria in application text.** Answers,
 cover letters, and resume summaries do not mention pay minimums, payment routes (crypto,
