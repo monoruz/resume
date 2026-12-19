@@ -45,6 +45,9 @@
 > Platform CVs: upload the right track CV once to each ATS profile (JOIN, Ashby, Workable, LinkedIn) so later
 > applications select the stored file without the file picker, and never submit a stored platform CV without
 > reading it first (JOIN held an old CV with a wrong Homeca title on 2026-12-19).
+> A CV upload is never handed to mono (mono, 2026-12-19: "uploading the resume violates my rule"). When a form's file
+> picker cannot be driven, use cloud Playwright `setInputFiles`; if that hits a captcha, email the application with
+> the PDF to the company's published careers or contact address and record the route.
 >
 > **Always submit (mono, 2026-12-19).** "Wrong apply is allowed but stuck one is not." Never
 > ask mono for confirmation and never stop before the submit button: tick every required
@@ -278,6 +281,7 @@ file, section 2a) and the exhaustive-search rule still apply in full.
 | Source tiers | `job-scan/sources.md`: tier 1 every run; tier 2 split 2a/2b, alternating; tier 3 split 3a/3b/3c by run number mod 3. Every source stays mandatory; one full cycle is 6 runs. |
 | Coverage | The coverage report names the tiers due, gives due sources complete / due (%), and the cycle coverage (distinct sources complete in the current 6-run cycle / all mandatory sources). A source that was not due is never counted as checked. Below 100% the run is "incomplete". Due sources left partial go into the next wave or the handoff. |
 | Source-group subagents | One subagent per source group (2-6 sources), built from `track-prompts/base.txt` plus `track-prompts/tracks/<track>.txt`; it returns only proposed rows in full, one line per excluded or unverified lead, and the Search Log lines. The 69 old per-day prompt files are in `track-prompts/archive/`. |
+| Indeed (mono, 2026-12-19) | Indeed is a tier-1 search source on every run, checked in mono's Chrome through the Claude in Chrome extension with the LinkedIn step: the country sites for the UAE, Saudi Arabia, Qatar, Turkey, Cyprus, Armenia and Georgia, plus remote worldwide, past 7 days. Listings are read one at a time; never scraped or bulk-exported. Each lead is confirmed on the employer's own page before it is applied to. Logged in the Search Log as source "Indeed". |
 | Mac-only sites | 18 sites that failed from the cloud on 2026-12-04 (blocked, robots or JavaScript-only; list in `sources.md`) are never fetched from the cloud. The Mac Chrome session checks them with LinkedIn; when the Mac is offline they are logged "not checked (Mac-only, Mac offline)". |
 | Memory | Project history (Iran track, old interviews, PR states) moved to an archive memory file; no rule was removed. |
 

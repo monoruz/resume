@@ -291,6 +291,11 @@ Every run follows the **strict search-to-apply flow** (mono, 2026-12-19, top of
 3 apply, 4 resolve each incomplete application by its blocker (sign up, captcha route,
 personal question from known facts, background question from `master.yaml` and
 github.com/monoruz, otherwise the mono queue) and retry until every lead is final.
+**Never stop** (mono, 2026-12-19, `docs/rules.md` stage 4): a run never ends its turn, pauses or
+waits for mono's reply while any lead or source is open. A step only mono can do (captcha,
+password, native file picker) goes to the mono queue with its link and single action, and the run
+continues at once with every other lead and source. Stored platform CVs (JOIN, Ashby, Workable,
+LinkedIn) are read before they are submitted.
 Captchas are never solved or bypassed. Every form is submitted without asking ("wrong apply
 is allowed, stuck is not"), including forms that ask applicants not to use AI; only a
 required "not written with AI" certification box is left for mono.
