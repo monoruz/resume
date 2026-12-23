@@ -18,7 +18,7 @@ checked against the criteria before it is reported.
 | `docs/rules.md` | mono's standing rules: LinkedIn only through the signed-in Chrome extension, per-track fetch budget, Google Sheet updates and staging, application drafting. Read it every run. |
 | `docs/company-sources.md` | Where to find companies (funding, hiring, growth and tech sources), domain-based de-duplication, and the ranking signals used within the criteria's order. |
 
-## Search Execution Protocol (STRICT, mono 2026-12-03)
+## Search Execution Protocol (STRICT)
 
 Every run follows the Search Execution Protocol at the top of `docs/rules.md`, verbatim,
 with the mechanics in its section 2a:
@@ -94,7 +94,7 @@ place of verified results.
 5. **Apply the criteria**: remove confirmed hard-requirement failures, label the rest
    (Confirmed-compatible / Conditional / Low-priority/unverified), and rank in the
    criteria's order. Fewer verified results beat a padded list.
-6. **Entity check before applying** (mono, 2026-11-14). Before any application or
+6. **Entity check before applying**. Before any application or
    outreach, record the HQ country and the employing entity for the role, each with a
    source (imprint, terms, ATS privacy notice, registry). If the HQ or the employing
    entity is in the US or Israel, exclude it unless a non-US/non-Israeli employing entity
@@ -112,7 +112,7 @@ Write `research/<YYYY-MM-DD>/report.md` with:
   REQUIRED RESULTS list asks for, each claim linked to its source and marked as a
   company statement, recruiter statement or third-party report;
 - a **Company profiles** table, one row per proposed company, with the attributes in
-  `docs/company-sources.md` § Company profile (rule from mono, 2026-10-21);
+  `docs/company-sources.md` § Company profile;
 - an "Excluded" table listing what was cut and the failing requirement, so the same
   leads are not re-researched next run.
 
@@ -123,15 +123,14 @@ or ask the company. Keep the long detail in the file.
 
 ## Daily run and de-duplication
 
-A scheduled task runs this procedure once a day. mono must never be shown the same job
+A scheduled task runs this procedure every three days. mono must never be shown the same job
 twice, so every run works against a persistent ledger.
 
 | Store | Purpose |
 |---|---|
-| Google Sheet `Job Search Tracker`, Jobs!Y "Ledger key" | Every lead ever proposed, excluded or unverified, keyed `domain \| role` (lowercase; outreach = `domain \| outreach`). The dedup source since 2026-12-04. |
+| Google Sheet `Job Search Tracker`, Jobs!Y "Ledger key" | Every lead ever proposed, excluded or unverified, keyed `domain \| role` (lowercase; outreach = `domain \| outreach`). The dedup source. |
 | Google Sheet, `Dedup` tab | Lookup sheet: write candidate keys (A) and URLs (B), read matches (C, D) and same-company rows (E). See `docs/rules.md` section 4a for row blocks. |
-| ~~`/mnt/project-files/job-scan/seen-jobs.md`~~ | Archived 2026-12-04 to `job-scan/archive/seen-jobs-2026-12-04.md`. Never read it whole; grep it only if the Sheets tools are missing. |
-| ~~`/mnt/project-files/job-scan/reports/<YYYY-MM-DD>.md`~~ | No longer written (mono, 2026-11-09): results go to the Google Sheet only. See `docs/rules.md`. |
+| `/mnt/project-files/job-scan/archive/seen-jobs-2026-12-04.md` | Archived ledger. Never read it whole; grep it only if the Sheets tools are missing. |
 
 1. **Check candidates in the `Dedup` tab before verifying them.** Never load every key:
    write the candidates' keys and URLs to the track's row block, read only columns C:E,
@@ -163,8 +162,7 @@ verification of a lead.
   feeds. mono's standing rule: discovery and verification are done by AI research,
   meaning web search plus reading each page, so every result gets judgement, not a regex.
 - Submit applications or contact companies outside the rules in `docs/rules.md`
-  section 5 (automatic applications and automatic track C outreach, mono 2026-11-07 and
-  2026-11-10), or use cold-email tools and contact-harvesting services (see
+  section 5 (automatic applications and automatic track C outreach), or use cold-email tools and contact-harvesting services (see
   `docs/company-sources.md`).
 - Invent or estimate dates, pay, policies, applicant counts, growth or eligibility.
 - Treat "remote", "global team", crypto activity or an Estonian invoice option as

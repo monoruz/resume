@@ -1,6 +1,6 @@
 # Job-search criteria
 
-<!-- Supplied by mono on 2026-10-19; kept verbatim below. The job-research skill
+<!-- Supplied by mono; kept verbatim below. The job-research skill
      (.claude/skills/job-research/SKILL.md) treats this file as the authority on every
      constraint, so change the rules here. -->
 
@@ -305,9 +305,9 @@ Do not submit applications, send outreach, or disclose candidate information.
 
 ---
 
-## Addendum (mono, 2026-10-20)
+## Addendum: exclusions and company attributes
 
-Added after the brief above; it has the same authority.
+It has the same authority as the brief above.
 
 - **Exclude Iranian companies.** Exclude opportunities where the hiring or contracting
   entity is registered or headquartered in Iran, or where the business's main operations
@@ -317,20 +317,20 @@ Added after the brief above; it has the same authority.
   non-Iranian company that engages engineers working from Iran remains a positive signal.
 - **Company sources and ranking signals** for discovery, track C, and growth evidence are
   listed in `docs/company-sources.md`.
-- **Company attributes in every report** (mono, 2026-10-21). For each proposed company,
+- **Company attributes in every report.** For each proposed company,
   report the attributes found during research: company size, hiring and headcount
   growth, growth status, funding and budget comments, leadership changes, entity,
   reputation and other material comments. The table layout is in
   `docs/company-sources.md` § Company profile.
 
-## Addendum (mono, 2026-11-07 and 2026-11-10)
+## Addendum: applications and outreach
 
 The brief's line "Do not submit applications, send outreach, or disclose candidate
 information" is replaced: qualifying vacancies are applied to automatically, and track C
 outreach companies are emailed mono's resume automatically. The rules for both are in
 `docs/rules.md` section 5.
 
-## Addendum (mono, 2026-11-14): entity check before applying
+## Addendum: entity check before applying
 
 "If the relevant entity is unclear, retain only as a lower-ranked, unverified lead" means
 the lead stays in the tracker and is **not applied to**. A US- or Israel-headquartered
