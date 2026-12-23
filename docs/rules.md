@@ -387,11 +387,23 @@ Status, matched on the status's first word. The legend is on the About tab (rows
 | Light yellow | New | proposed |
 | Light purple | Unverified | unverified |
 | Light red | Rejected | rejected |
-| Brown | Strictly rejected | strictly rejected |
+| Brown, bold white text | Strictly rejected | strictly rejected |
 | Grey, faded | Excluded | excluded, skipped, closed |
 
 A new status value must start with one of these words, or its row stays uncolored. Do not
 add manual fills over the conditional formatting.
+
+### Rejected Retry: re-applying under another identity
+
+**Rule: a role mono was rejected from, and then applied to under another identity (only a
+person who agreed directly, with their own details), is "strictly rejected" and brown.**
+
+| Step | What to do |
+|---|---|
+| 1 | Track the new application in the `Rejected Retry` tab (`RR001`…, column B = mono's original `APP`/`IA` id), never in Applications. |
+| 2 | Set mono's original Applications row Status to start with `strictly rejected:` (keep the rejection date and reason after it). |
+| 3 | The conditional format on Applications and Rejected Retry colors `strictly rejected` rows brown; the legend is on the About tab. |
+| 4 | Use only the other person's own name, contact details and resume, never mono's identity. |
 
 ### Staging route
 
@@ -475,7 +487,7 @@ Re-read `index.md` and `drafts.md` just before each write; other sessions edit t
 | **Meeting link.** Every interview or meeting keeps its time and joining link in two dedicated columns of the Applications and Iran Applications tabs: `Meeting time` (column N; the time in Tehran with UTC in brackets) and `Meeting link` (column O; the Google Meet, Zoom, Teams or booking URL from the invite). Fill both on every interview update, and keep the link there after the meeting. For a phone call or an invite without a link, write `phone (no link yet)` and replace it when a link arrives. |
 | **Interview reminder.** Send mono a Telegram reminder one day before every interview or meeting, headed `⏰ Interview reminder: tomorrow`, with company, role and ID, interview type, date and time (Tehran and UTC), meeting link or address, and any guide or contact from the invite. The 4-hourly email check sends it when the start time is 20 to 24 hours away (columns N/O are the source); an interview booked with less notice gets its reminder at once, recorded as `reminder sent` in column N. |
 | **Reject reason column.** The Applications and Iran Applications tabs carry a `Reject reason` column (P). Fill it on every rejection: `Stated: ...` with the company's own words when given, and `Likely: ...` for the probable cause (location or visa, level, skills gap, salary, Iran/sanctions screen). Withdrawals read `n/a: withdrawn by mono`. |
-| **Strictly rejected.** When a role mono was rejected from is applied to under another identity, mono's row gets status `strictly rejected` (brown). |
+| **Strictly rejected.** When a role mono was rejected from is applied to under another identity, mono's row gets status `strictly rejected` (brown); steps under Rejected Retry above. |
 | Most employer mail comes from Ashby (`no-reply@ashbyhq.com`) and Teamtailor (`*.teamtailor-mail.com`) senders. |
 
 ## 7. Rendering in the cloud container
