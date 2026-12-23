@@ -283,24 +283,23 @@ Persian resumes, and the choice must be consistent across the whole document.
 ## Application form answers and cover letters
 
 Applications are submitted automatically, **with no approval or confirmation from mono**
-(strict rule, 2026-11-10, at the top of `docs/rules.md`). Only a captcha or a login wall
-that needs mono's own credentials may stop a submission.
+(strict rule at the top of `docs/rules.md`). Only an image captcha with no other route, or a
+login wall that needs mono's own credentials, may stop a submission.
 
-Every run follows the **strict search-to-apply flow** (mono, 2026-12-19, top of
-`docs/rules.md`): 1 search, 2 evaluate (back to 1 when the gate fails, at most 3 rounds),
+Every run follows the **strict search-to-apply flow** (top of `docs/rules.md`): 1 search, 2 evaluate (back to 1 when the gate fails, at most 3 rounds),
 3 apply, 4 resolve each incomplete application by its blocker (sign up, captcha route,
 personal question from known facts, background question from `master.yaml` and
 github.com/monoruz, otherwise the mono queue) and retry until every lead is final.
-**Never stop** (mono, 2026-12-19, `docs/rules.md` stage 4): a run never ends its turn, pauses or
+**Never stop** (`docs/rules.md` stage 4): a run never ends its turn, pauses or
 waits for mono's reply while any lead or source is open. A step only mono can do (captcha,
-password, native file picker) goes to the mono queue with its link and single action, and the run
+password) goes to the mono queue with its link and single action, and the run
 continues at once with every other lead and source. Stored platform CVs (JOIN, Ashby, Workable,
 LinkedIn) are read before they are submitted.
 Captchas are never solved or bypassed. Every form is submitted without asking ("wrong apply
 is allowed, stuck is not"), including forms that ask applicants not to use AI; only a
 required "not written with AI" certification box is left for mono.
 
-**Rule (mono, 2026-10-25): never state the job-search criteria in application text.** Answers,
+**Rule: never state the job-search criteria in application text.** Answers,
 cover letters, and resume summaries do not mention pay minimums, payment routes (crypto,
 Estonian invoicing), sanctions, entity or eligibility conditions, or any other constraint
 from `docs/job-search-criteria.md`. Those are questions for the hiring conversation, not the

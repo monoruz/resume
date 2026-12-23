@@ -5,7 +5,7 @@ track C (outreach companies) in `docs/job-search-criteria.md`, and for the growt
 hiring evidence on tracks A and B. The criteria file remains the authority on every
 constraint. Where this file and the criteria differ, the criteria win.
 
-Based on mono's Target Account Intelligence outline of 2026-10-20.
+Based on mono's Target Account Intelligence outline.
 
 ## How the sources are used
 
@@ -95,7 +95,7 @@ Rules for using them:
 
 ## Company profile
 
-Rule (mono, 2026-10-21): every report includes a **Company profiles** table with one row
+Every report includes a **Company profiles** table with one row
 per proposed company (groups A, B and C). Record what the research found, with a link and
 date for each figure; write "not found" rather than leaving a cell out or estimating.
 
@@ -122,7 +122,7 @@ and link the company's own team or contact page, for the personalised outreach
 email. A good hook is a dated, sourced signal, such as "raised a Series A in
 September and opened three senior backend roles".
 
-**Outreach is now sent automatically (mono, 2026-11-10; see `docs/rules.md` section 5).**
+**Outreach is sent automatically (see `docs/rules.md` section 5).**
 Each qualifying C company gets one email with mono's resume, sent to a contact the company
 itself publishes. These remain out of scope:
 
