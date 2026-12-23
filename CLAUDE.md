@@ -283,10 +283,23 @@ Persian resumes, and the choice must be consistent across the whole document.
 ## Application form answers and cover letters
 
 Applications are submitted automatically, **with no approval or confirmation from mono**
-(strict rule, 2026-11-10, at the top of `docs/rules.md`). Only a captcha or a login wall
-that needs mono's own credentials may stop a submission.
+(strict rule at the top of `docs/rules.md`). Only an image captcha with no other route, or a
+login wall that needs mono's own credentials, may stop a submission.
 
-**Rule (mono, 2026-10-25): never state the job-search criteria in application text.** Answers,
+Every run follows the **strict search-to-apply flow** (top of `docs/rules.md`): 1 search, 2 evaluate (back to 1 when the gate fails, at most 3 rounds),
+3 apply, 4 resolve each incomplete application by its blocker (sign up, captcha route,
+personal question from known facts, background question from `master.yaml` and
+github.com/monoruz, otherwise the mono queue) and retry until every lead is final.
+**Never stop** (`docs/rules.md` stage 4): a run never ends its turn, pauses or
+waits for mono's reply while any lead or source is open. A step only mono can do (captcha,
+password) goes to the mono queue with its link and single action, and the run
+continues at once with every other lead and source. Stored platform CVs (JOIN, Ashby, Workable,
+LinkedIn) are read before they are submitted.
+Captchas are never solved or bypassed. Every form is submitted without asking ("wrong apply
+is allowed, stuck is not"), including forms that ask applicants not to use AI; only a
+required "not written with AI" certification box is left for mono.
+
+**Rule: never state the job-search criteria in application text.** Answers,
 cover letters, and resume summaries do not mention pay minimums, payment routes (crypto,
 Estonian invoicing), sanctions, entity or eligibility conditions, or any other constraint
 from `docs/job-search-criteria.md`. Those are questions for the hiring conversation, not the
@@ -333,8 +346,8 @@ is the truthful location (Tehran, Iran), stated plainly and without commentary.
   sources) and the signals for ranking them; exclusions include Iranian companies
 - `.claude/skills/job-research/SKILL.md` — the job-search procedure: AI-led web research on
   vacancies and companies, verified against the criteria file; reports go to
-  `research/<date>/report.md`; the daily scheduled run keeps a seen-jobs ledger in the
-  project files so no job is proposed twice
+  `research/<date>/report.md`; the scheduled run dedups against the Google Sheet's Ledger key
+  column through its `Dedup` tab so no job is proposed twice
 - `jobs/<slug>/` — one directory per application
 - `out/` — scratch renders (gitignored)
 

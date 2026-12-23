@@ -18,6 +18,25 @@ checked against the criteria before it is reported.
 | `docs/rules.md` | mono's standing rules: LinkedIn only through the signed-in Chrome extension, per-track fetch budget, Google Sheet updates and staging, application drafting. Read it every run. |
 | `docs/company-sources.md` | Where to find companies (funding, hiring, growth and tech sources), domain-based de-duplication, and the ranking signals used within the criteria's order. |
 
+## Search Execution Protocol (STRICT)
+
+Every run follows the Search Execution Protocol at the top of `docs/rules.md`, verbatim,
+with the mechanics in its section 2a:
+
+| Requirement | In practice |
+|---|---|
+| Predefined sources | Each track's source list is mandatory; search each source on its own. |
+| Multiple queries | Run every query group from `docs/rules.md` section 2a on every source. |
+| Pagination | Read further result pages until listings fall outside the freshness window. |
+| Original postings, dates | Open the employer or ATS page; dates come from it, never from a snippet. |
+| Dedup | Across sources in the run, and against the Sheet's `Dedup` tab. |
+| Never stop early | A few hits do not end a source; only covering it does. |
+| Search log | One `Search Log` Sheet row per source per track per run, with real counts and a reason for any source not `complete`. No markdown log file. |
+| Final report | The run summary opens with coverage %, sources checked, sources not checked and why, listings discovered, verified qualifying listings, and limitations. |
+
+Never call a run comprehensive below 100% coverage, and never invent a query, a page
+count or a verification. Fewer results is acceptable; incomplete reported as complete is not.
+
 ## Preflight: the web must be readable
 
 Run one page fetch (any official careers page) before starting. Search results alone
@@ -75,7 +94,7 @@ place of verified results.
 5. **Apply the criteria**: remove confirmed hard-requirement failures, label the rest
    (Confirmed-compatible / Conditional / Low-priority/unverified), and rank in the
    criteria's order. Fewer verified results beat a padded list.
-6. **Entity check before applying** (mono, 2026-11-14). Before any application or
+6. **Entity check before applying**. Before any application or
    outreach, record the HQ country and the employing entity for the role, each with a
    source (imprint, terms, ATS privacy notice, registry). If the HQ or the employing
    entity is in the US or Israel, exclude it unless a non-US/non-Israeli employing entity
@@ -93,7 +112,7 @@ Write `research/<YYYY-MM-DD>/report.md` with:
   REQUIRED RESULTS list asks for, each claim linked to its source and marked as a
   company statement, recruiter statement or third-party report;
 - a **Company profiles** table, one row per proposed company, with the attributes in
-  `docs/company-sources.md` § Company profile (rule from mono, 2026-10-21);
+  `docs/company-sources.md` § Company profile;
 - an "Excluded" table listing what was cut and the failing requirement, so the same
   leads are not re-researched next run.
 
@@ -104,36 +123,38 @@ or ask the company. Keep the long detail in the file.
 
 ## Daily run and de-duplication
 
-A scheduled task runs this procedure once a day. mono must never be shown the same job
+A scheduled task runs this procedure every three days. mono must never be shown the same job
 twice, so every run works against a persistent ledger.
 
-| File | Purpose |
+| Store | Purpose |
 |---|---|
-| `/mnt/project-files/job-scan/seen-jobs.md` | Ledger of every lead proposed or excluded, with its key, status and URL. Its header defines the key and the matching rules. |
-| ~~`/mnt/project-files/job-scan/reports/<YYYY-MM-DD>.md`~~ | No longer written (mono, 2026-11-09): results go to the Google Sheet only. See `docs/rules.md`. |
+| Google Sheet `Job Search Tracker`, Jobs!Y "Ledger key" | Every lead ever proposed, excluded or unverified, keyed `domain \| role` (lowercase; outreach = `domain \| outreach`). The dedup source. |
+| Google Sheet, `Dedup` tab | Lookup sheet: write candidate keys (A) and URLs (B), read matches (C, D) and same-company rows (E). See `docs/rules.md` section 4a for row blocks. |
+| `/mnt/project-files/job-scan/archive/seen-jobs-2026-12-04.md` | Archived ledger. Never read it whole; grep it only if the Sheets tools are missing. |
 
-1. **Read the ledger first.** Before researching, load every key and URL.
+1. **Check candidates in the `Dedup` tab before verifying them.** Never load every key:
+   write the candidates' keys and URLs to the track's row block, read only columns C:E,
+   then clear the block.
 2. **Skip repeats during discovery**, not only at the end: a candidate whose key or URL
-   is in the ledger, or that is the same role at the same company re-listed under another
-   city or board, is not re-verified or re-reported. Excluded leads stay excluded unless
-   a new listing with a new URL and a new publication date appears.
+   matches, or that column E shows as the same role at the same company re-listed under
+   another title, city or board, is not re-verified or re-reported. Excluded leads stay
+   excluded unless a new listing with a new URL and a new publication date appears.
 3. **Outreach companies (C)** already proposed may return only as an *update*, when a
    new dated signal exists, and the update names what changed.
 4. **Profile every proposed company** while researching it: size, hiring and headcount
    growth, funding and budget signals, and the other attributes listed in
-   `docs/company-sources.md` § Company profile. Each daily report carries the
-   Company profiles table.
+   `docs/company-sources.md` § Company profile.
 5. **Report only new results.** Fewer results are fine; an empty run says so in one line.
-6. **Append to the ledger after the run**: every new proposed, excluded and unverified
-   lead, with today's date as first seen. Update `Last seen` on repeats that were
-   encountered again. Re-read the file about ten seconds after writing to confirm it
-   landed.
-7. **Update the Google Sheet** (no markdown report file; see `docs/rules.md`), then post a short
-   summary to mono: the top new results as a table, the count of excluded leads by
+6. **Append every new proposed, excluded and unverified lead to the Jobs tab** with its
+   Ledger key in column Y and today's date as first seen. Update `Last seen` on repeats
+   that were encountered again. Never write `seen-backup` copies.
+7. **Update the Google Sheet** (no markdown report file; see `docs/rules.md`), including the
+   `Search Log` rows for every assigned source, then post a short summary to mono that opens
+   with the coverage report (`docs/rules.md` section 2a), then the top new results as a table, the count of excluded leads by
    reason, and open questions.
 
-The ledger holds facts mono has already seen, so it is safe to read; it is never a
-reason to skip verification of a new lead.
+The Sheet holds facts mono has already seen; a `new` answer is never a reason to skip
+verification of a lead.
 
 ## Never
 
@@ -141,8 +162,7 @@ reason to skip verification of a new lead.
   feeds. mono's standing rule: discovery and verification are done by AI research,
   meaning web search plus reading each page, so every result gets judgement, not a regex.
 - Submit applications or contact companies outside the rules in `docs/rules.md`
-  section 5 (automatic applications and automatic track C outreach, mono 2026-11-07 and
-  2026-11-10), or use cold-email tools and contact-harvesting services (see
+  section 5 (automatic applications and automatic track C outreach), or use cold-email tools and contact-harvesting services (see
   `docs/company-sources.md`).
 - Invent or estimate dates, pay, policies, applicant counts, growth or eligibility.
 - Treat "remote", "global team", crypto activity or an Estonian invoice option as

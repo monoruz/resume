@@ -8,6 +8,7 @@
 #   applied  application submitted
 #   reply    company update on an application (interview, accept, reject)
 #   pending  applications waiting to be submitted by mono or awaiting approval
+#   metrics  end-of-run search metrics: coverage, sources, listings, applications
 #
 # Credentials are read from the environment, never from this repo:
 #   TELEGRAM_BOT_TOKEN   bot token from @BotFather
@@ -45,9 +46,10 @@ case "$event" in
   applied) icon="✅"; label="Application submitted" ;;
   reply)   icon="📩"; label="Company update" ;;
   pending) icon="⏳"; label="Pending applications" ;;
+  metrics) icon="📊"; label="Search metrics" ;;
   test)    icon="🧪"; label="Test" ;;
   *)
-    echo "notify: unknown event '$event' (use job, applied, reply, pending)" >&2
+    echo "notify: unknown event '$event' (use job, applied, reply, pending, metrics)" >&2
     exit 2 ;;
 esac
 
