@@ -36,7 +36,7 @@
 > | 4.3 | Personal question (eligibility, work rights, citizenship, sponsorship, relocation, notice, availability, demographics) | Answer from `docs/personal-info.md`, `job-scan/answer-bank.md`, the standing answers in the run card and facts mono has confirmed. When no fact states it directly, give the answer those facts imply (an Iranian citizen with no EU permit needs sponsorship for an EU role: "Yes, sponsorship required"). Never claim a work permit, licence, clearance, degree or right that no fact supports; with no supporting fact, the truthful default stays (0 / No). Write each inferred answer to Applications (Notes) and add the question to the answer bank's Open list | mono queue only if the question cannot be answered truthfully at all |
 > | 4.4 | Question about job background (experience, projects, a technology, code samples) | Answer from `data/master.yaml` first, then from mono's public repositories at **github.com/monoruz** (README, code, commit history), naming the repository. Only what the repository shows: no invented scope, users, metrics or roles. Add each repo-sourced fact to the answer bank with the repository link | mono queue: "needs your answer: <question>" |
 > | 4.5 | Anything else (login to an account mono already has, an upload no route accepts, a refused send, a question no fact or repository answers) | Put it in the mono queue with the link, the exact reason and the single action left | mono queue |
-> | 4.6 | Loop | After each fix, retry that application from the step it stopped at. Repeat stage 4 until every lead is in a final state: **submitted**, **skipped by rule** (video-answer form, entity, criteria) or **mono queue with its exact reason**. At most 3 attempts per blocker, so a run cannot loop forever. The next run retries every still-fresh mono-queue lead first | |
+> | 4.6 | Loop | After each fix, retry that application from the step it stopped at. Repeat stage 4 until every lead is in a final state: **submitted**, **skipped by rule** (video-answer form, entity, criteria) or **mono queue with its exact reason**. One try per blocked site or route (section 2d, item 4), then the next route of the fallback order in section 5 (published company email, then the general contact form, then mono only for a platform sign-in or an image captcha with no other route), so a run cannot loop forever. The next run retries every still-fresh mono-queue lead first | |
 >
 > **Never stop (mono, 2026-12-19).** A run never ends its turn, pauses or waits for mono's reply while any lead or
 > source is still open. A step only mono can do (captcha, password, native file picker) goes to the mono queue with
@@ -284,6 +284,25 @@ file, section 2a) and the exhaustive-search rule still apply in full.
 | Indeed (mono, 2026-12-19; stopped 2026-12-22; **re-enabled 2026-12-23 with a sign-in check**) | Indeed is a tier-1 search source on every run again (mono, 2026-12-23: "I fixed the issue for indeed"), checked in mono's Chrome with the LinkedIn step: the UAE, Saudi Arabia, Qatar, Turkey, Cyprus, Armenia and Georgia sites plus remote worldwide, past 7 days, visible cards only, each lead confirmed on the employer's page. **Rule (mono, 2026-12-23: "make it a rule to check login"): before any Indeed search, confirm Indeed is signed in** (account menu present, no "Sign in" link, no Cloudflare page). If it is not, skip Indeed for that run, log it "not checked (Indeed not signed in)", add "sign in to Indeed" to the mono queue, and continue with every other source. Logged in the Search Log as source "Indeed". |
 | Mac-only sites | 18 sites that failed from the cloud on 2026-12-04 (blocked, robots or JavaScript-only; list in `sources.md`) are never fetched from the cloud. The Mac Chrome session checks them with LinkedIn; when the Mac is offline they are logged "not checked (Mac-only, Mac offline)". |
 | Memory | Project history (Iran track, old interviews, PR states) moved to an archive memory file; no rule was removed. |
+
+## 2d. Token savings per run (mono, 2026-12-23)
+
+Run 7 used about 141M tokens ($62.27) before its extra round; about 94% of that was
+context re-read from cache, because one long session drove Chrome and kept every page in
+its context. These rules change how a run carries its work, not what it covers: the
+Search Execution Protocol, the exhaustive-search rule and every filter apply in full.
+
+| # | Rule |
+|---|---|
+| 1 | **Clean Chrome session per site.** Each Chrome site (the LinkedIn search, each Mac-only site, each form opened in Chrome) runs in its own subagent, in a new tab that it closes at the end. It returns only compact rows, Search Log lines or the submit result. The dispatcher never drives Chrome itself. |
+| 2 | **Listing text, not page snapshots.** In Chrome, listings are read with `get_page_text` or `find`. `read_page` is used only with a filter or a ref on a form; a screenshot only to check a filled form before submit or when the text read fails. |
+| 3 | **Models.** Sonnet 5.6 for search groups, Chrome listing readers and the Sheet writer. Opus 5.6 for the stage 2 gate (filter, entity, rank), resume tailoring and applying. Opus rechecks every lead that Sonnet labels Conditional or unverified, and every entity or region exclusion made by inference, before it is applied, dropped or logged. |
+| 4 | **Try each blocked site once.** A blocked source or page is tried once, logged with its reason, and the run moves on. A blocked application is tried once per route and then goes down the fallback order (section 5, 2026-12-23): any published company address with the tailored PDF, then the general contact form as a text application, then mono only for a platform sign-in or an image captcha with no other route. This replaces "at most 3 attempts per blocker" in stage 4 and adds no mono-queue items. |
+| 5 | **Token log.** Every run writes `job-scan/work/<date>-r<N>/tokens.tsv` with one row per step: step, actor, model, the total tokens, tool uses and duration that each subagent result reports, and the dispatcher's context size (`get_session` `context_usage.used_tokens`) before and after the step. Only reported figures, never estimates. Totals per step and per model go in the run report, the Telegram metrics and the handoff, compared with run 7. |
+| 6 | **High effort (mono, 2026-12-23: "efforts should be high").** Searching and applying both run at high effort: the run session sets its own effort to high as its first step, and every subagent is started with effort high. The scheduled task itself has no effort setting, so the run card carries this rule. |
+
+Not adopted (they loosen the exhaustive-search rule or the schedule, and mono has not
+chosen them): searching low-yield sources less often, and running every 4 or 5 days.
 
 ## 2c. Fix plan for conversion, yield, regions and autonomy (mono, 2026-12-14)
 
