@@ -129,3 +129,42 @@ itself publishes. These remain out of scope:
 - cold-email tools and sequencers (Instantly, Lemlist) and automated follow-up chains;
 - harvesting personal email addresses or profiles (Apollo, Hunter, Dropcontact, PhantomBuster);
 - proxies or session tricks to get around a site's access controls.
+
+## Cold-outreach target sources (researched 2026-12-14)
+
+Where track C finds companies that **publish their own contact route** (a `jobs@`/`careers@`
+address, an open-application form, or a founder or team email on their own site). The source
+only finds the company; the email is always taken from the company's own page or post, and the
+one-email-per-company check (Gmail `in:sent to:<domain>` plus the Applications tab) runs first.
+Exclusions above apply to every company found here.
+
+### A. Sources where the post itself carries a hiring email
+
+| # | Source | What it gives | Email in source | Access | Fit notes |
+|---|---|---|---|---|---|
+| 1 | [HN Who is hiring](https://news.ycombinator.com/submitted?id=whoishiring) via [hnhiring.com](https://hnhiring.com/december-2026) | ~220 posts per month, each with location, remote and visa wording | Often (e.g. `jobs@`, `recruiting@` addresses in the post) | Free, cloud fetch works | Best direct-email source; many posts are US-only, so read the location line and run the entity check |
+| 2 | Company careers pages with "open application" / "don't see a role? email us" | Standing general-application address | Yes, on the company's own site | Free | The default route for companies found by any source below |
+
+### B. Company discovery sources (find the company, then take the email from its own site)
+
+| # | Source | Region | What it gives | Access | Verdict |
+|---|---|---|---|---|---|
+| 3 | VC portfolio job boards on Getro/Consider (e.g. [Speedinvest](https://careers.speedinvest.com/jobs), [OneRagtime](https://www.oneragtime.com/job-board/), [Illuminate Financial](https://jobs.illuminatefinancial.com/jobs), [Archetype](https://talent.archetype.fund/jobs)) | Europe, crypto, fintech | Funded portfolio companies with open roles; remote and location filters | Free, fetch works | Strong: a funded company plus a hiring signal in one place |
+| 4 | [Antler portfolio](https://antler.co/portfolio) | Global, filter by country (UAE, Singapore, Nordics, etc.) | 1,800+ early-stage companies, sector and year filters | Free | Good for small teams that take B2B contractors |
+| 5 | [YC companies directory](https://www.ycombinator.com/companies) and [YC remote jobs](https://www.ycombinator.com/jobs/role/software-engineer/remote) | Global | HQ, batch, headcount; jobs show remote country limits | Free | Use the non-US HQs only (Europe, Gulf, Asia, LatAm); most YC companies are US entities |
+| 6 | [Startup Estonia database](https://startupestonia.ee/startup-database) (Dealroom-powered) | Estonia | ~1,500 startups, stage and status filters | Free to browse | Fits the Estonian invoicing route |
+| 7 | [Seedtable](https://seedtable.com/startups-turkey) country lists | Turkey, Estonia, Armenia, others | Ranked startups with stage and funding profile | Free (top 25 per list; rest with a free signup) | Quick shortlist per country |
+| 8 | [EIF Armenian IT guide](https://itguide.eif.am/?id=-1) | Armenia | ~300 IT companies with contact details, director, services | Free | Companies list their own contact email; Armenian firms often work with regional engineers |
+| 9 | [TechBehemoths](https://techbehemoths.com/companies/armenia), [Clutch](https://clutch.co/ae/developers/python-django), [The Manifest](https://themanifest.com/ae/software-development/python-django/companies) | Any country, filter by technology (Python/Django) | Software agencies with size, rate, location | Free; Clutch pages are long (fetch truncates) | Agencies hire B2B subcontractors; a distinct, under-used target class |
+| 10 | [Astana Hub participant register](https://astanahub.com/en/service/techpark/) | Kazakhstan | Registered IT-park members (~170 pages) | Fetch failed from the cloud (client error): Mac-only | Kazakhstan entities fit the entity rule |
+| 11 | [Hub71](https://en.wikipedia.org/wiki/Hub71) cohort announcements (Wamda, Gulf Business) | Abu Dhabi | 20-25 startups per cohort, named in the press | Free | Hub71 has no public directory; use cohort news |
+| 12 | [StartupList EU](https://startup-list.eu), EU-Startups news | Europe | Small public directory; news of new rounds | Free | Low volume; news side already in tier 3 |
+
+### C. Not usable
+
+| Source | Reason |
+|---|---|
+| DMCC business directory | Its terms forbid copying it or using it for email marketing |
+| Email finders and enrichment (Apollo, Hunter, Snov, RocketReach, Dropcontact) | Guess or harvest personal addresses; outside the "contact the company publishes" rule above |
+| Remote-company lists on GitHub (remoteintech/remote-jobs, remote-first/list) | Stale (last push Feb 2025) or tiny (48 rows), no emails |
+| Crunchbase, Dealroom, PitchBook full data | Paywalled; public profile pages stay in use for funding signals only |
