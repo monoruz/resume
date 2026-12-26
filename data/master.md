@@ -19,7 +19,6 @@
 - phone: +98 914 784 7410
 - linkedin: linkedin.com/in/mohammad-noroozi
 - github: github.com/monoruz
-  > chosen by mono 2026-10-25
 - website: -
 
 ## profile
