@@ -8,8 +8,6 @@
 >
 > - tags: skills/domains — how JD matching happens
 > - impact: high | med | low — tie-breaker when trimming to 2 pages
->
-> Source: LaTeX resume supplied 2026-09-17.
 
 ## contact
 
