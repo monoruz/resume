@@ -29,20 +29,6 @@
 
 > SLANTS — which evidence leads, per role family. The summary itself is
 > written fresh per JD; these are the pools it draws from.
->
-> Banned from every summary (these were in the source resumes and are
-> pure filler — they consume the highest-value 50 words on the page and
-> say nothing a reviewer can check):
->   "highly skilled" · "demonstrated expertise" · "proficient in"
->   "seamless" · "dynamic and demanding position" · "leverage my ...
->   skill set" · "contributing to organizational triumph" · any
->   sentence about what the candidate is seeking rather than what they
->   have done. Also from the frontend objective: "highly skilled and
->   adaptable" · "committed to writing high-quality code" · "delivering
->   exceptional user experiences" · "proficient in various modern
->   technologies" · "seeking a challenging role to leverage technical
->   expertise" · "analytical mindset with strong problem-solving
->   aptitude" · "excellent communication skills".
 
 ### slants
 
