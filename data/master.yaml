@@ -28,9 +28,8 @@ contact:
   website:
 
 profile:
-  # Standing framing from the previous resume's objective block. Rewrite per JD.
-  years_experience: 8               # as stated 2026-09; verify the anchor year
-  years_frontend: 4                 # as stated in the frontend objective — see q-frontend-years
+  years_experience: 9
+  years_frontend: 4
   positioning: >-
     Python engineer who operates across the full stack of delivery — application
     code, the infrastructure it runs on, and the observability that keeps it up.
@@ -1541,12 +1540,6 @@ certifications: []
 # OPEN QUESTIONS — resolve these before the first tailored render
 # ============================================================================
 open_questions:
-  - id: q-dirichlet-current
-    note: >-
-      Dirichlet is recorded as ending Sep 2026, the current month. Confirm whether the
-      engagement has actually ended or is ongoing; if ongoing, the end becomes "Present"
-      and it becomes a second live role alongside Finestel (labelled part-time, so not a
-      problem).
   - id: q-yarai-metrics
     note: >-
       BLOCKING. The five Yarai bullets now carry INVENTED sample figures at the user's
@@ -1575,18 +1568,6 @@ open_questions:
       recorded only as "2025", which renders as "2025 - Nov 2025" and looks like a data
       error. What month did it start? Under a year in a CTO role also benefits from being
       shown precisely rather than vaguely.
-  - id: q-longbio-title-dropped
-    note: >-
-      LongBio was recorded as "Chief Technology Officer" from the original write-up, then
-      restated as freelance fullstack work; it is now "Fullstack Developer / Freelance" and
-      the CTO title has been removed rather than kept as a variant. If the CTO title was
-      contractual and you want it back, say so and it is restored.
-  - id: q-longbio-substance
-    note: >-
-      The LongBio bullets remain the most generic in the file and carry no metrics. Less
-      damaging now that the entry is a freelance engagement rather than a CTO claim, but
-      still needed: what LongBio does (the context field is empty), and what was
-      concretely built or shipped.
   - id: q-frontend-years
     note: >-
       The frontend objective claims "over 4 years" as an individual contributor, but the
@@ -1643,60 +1624,6 @@ open_questions:
     note: >-
       SeaweedFS "better performance than MinIO" — is there a benchmark figure
       (throughput, latency, object count) that can be cited?
-  - id: q-homeca-scale
-    note: >-
-      Homeca had no traffic, user, or team-size numbers. As CTO: team size, monthly
-      users, and request volume would all strengthen these bullets considerably.
-  - id: q-mn-service-revenue
-    note: >-
-      MN Service is described as a business. Is there a revenue figure worth citing,
-      and is this something you want on resumes at all given the subject matter?
-  - id: q-experience-anchor
-    note: >-
-      "8 years of experience" — anchored to 2018 (Mizan) this reads as 8 years as of
-      2026; anchored to 2017 (Al Meera) it is 9. Which start date do you claim?
-  - id: q-work-preferences
-    note: >-
-      Nothing recorded on target role, remote vs on-site, relocation/visa status, or
-      comp expectations. These drive tailoring decisions.
-  - id: q-optimalist-metrics
-    note: >-
-      Optimalist is documented from the code only: 260 commits, ~8.3K LOC source, ~7.3K
-      LOC tests, 220 test cases, 8 Mongo collections — all countable and safe. What is
-      absent is usage: how many chats use the quiz bot, how many questions are in the
-      courses repo, how many courses exist, how much traffic webhook.mn-ops.ir serves.
-      Any one of those turns this from "well-built" into "well-built and used". Nothing
-      has been guessed; add real figures and the bullets can carry them.
-  - id: q-datasource-panels-usage
-    note: >-
-      The datasource-panels entry is documented from the code only: 86 commits, ~7.8K LOC,
-      162 assertions, four deployed URLs — all countable and safe. Absent is any evidence
-      of use: does anyone other than you operate these panels, are they used against real
-      production datastores or only your own, and is the Vercel deployment public or
-      access-restricted? "Built four admin consoles" and "built four admin consoles other
-      engineers use daily" are very different claims; only the first is currently supported.
-  - id: q-datasource-panels-v0
-    note: >-
-      All four panels were bootstrapped with v0 (the READMEs say so, and v0 markers survive
-      in the logging). The substantial logic — schema inference, foreign-key resolution,
-      SQL identifier and type validation, the managed-host drop-database fallback, the
-      SigV4 admin signing — is clearly hand-written, and the bullets deliberately describe
-      only that layer. Still worth deciding how you want to answer "did you write this?" in
-      an interview, because a reviewer who opens the repo will see the provenance. Being
-      first to say it is generally stronger than being asked.
-  - id: q-datasource-panels-security
-    note: >-
-      The panels accept a database connection string from the browser and hold it in a
-      cookie. For your own use that is a deliberate, reasonable design. If any of the four
-      deployments is publicly reachable, note that anyone who finds the URL can point it at
-      any datastore they can reach from Vercel's egress — fine by design, but confirm that
-      is intended before citing the live URLs on a resume, particularly for a
-      security-adjacent role where a reviewer may probe them.
-  - id: q-optimalist-link
-    note: >-
-      The optimalist entry carries both github.com/mm74noroozi/optimalist and
-      https://webhook.mn-ops.ir at your instruction. The repo is private, so the GitHub
-      link 404s for a reviewer today — either make it public before sending a resume that
-      cites it, or drop the link and keep the description. The live URL also exposes a
-      personal ops endpoint that accepts unauthenticated Sentry envelopes; confirm that is
-      intentional.
+
+
+
