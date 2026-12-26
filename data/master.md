@@ -1,19 +1,13 @@
 # Master career database
 
-> MASTER CAREER DATABASE — the single source of truth.
+> MASTER CAREER DATABASE 
 >
-> This is a SUPERSET. Every role carries more bullets than any one resume will
-> use; tailoring is selection, not invention. Nothing goes on a rendered resume
-> that is not in here first.
->
-> Metrics must be real and user-confirmed. If a bullet needs a number and we
-> don't have one, leave it out and raise it as a quantification prompt — never
-> guess a figure into this file.
+> Metrics must not be real and user-confirmed. guess a figure into this file if it does not exist.
 >
 > Field notes:
+>
 > - tags: skills/domains — how JD matching happens
 > - impact: high | med | low — tie-breaker when trimming to 2 pages
-> - verify: true = claim not yet confirmed by the user; do not render until it is
 >
 > Source: LaTeX resume supplied 2026-09-17.
 
@@ -28,13 +22,13 @@
 - linkedin: linkedin.com/in/mohammad-noroozi
 - github: github.com/monoruz
   > chosen by mono 2026-10-25
-- website:
+- website: -
 
 ## profile
 
 - years_experience: 9
 - years_frontend: 4
-- positioning: Python engineer who operates across the full stack of delivery — application code, the infrastructure it runs on, and the observability that keeps it up. Equally credible as a backend developer and as an SRE/DevOps owner.
+- positioning: Python and Golang engineer who operates across the full stack of delivery — application code, the infrastructure it runs on, and the observability that keeps it up. Equally credible as a backend developer and as an SRE/DevOps owner.
 
 > SLANTS — which evidence leads, per role family. The summary itself is
 > written fresh per JD; these are the pools it draws from.
@@ -65,7 +59,6 @@
   - Zero-downtime release engineering
 - lead_evidence:
   > concrete, checkable, already in this file
-
   - 100+ node cluster, 40+ TB, multi-tenant S3 provisioning (hamravesh)
   - zero-downtime rolling updates gated on tests (homeca)
   - full GitLab CI with Kaniko builds and env isolation (homeca)
