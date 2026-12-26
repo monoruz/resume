@@ -22,8 +22,6 @@ jobs:
         with:
           python-version: '3.12'
 
-      - run: pip install --quiet pyyaml
-
       - name: Validate career database
         run: python3 build/check.py
 

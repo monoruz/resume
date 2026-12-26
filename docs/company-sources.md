@@ -47,7 +47,7 @@ companies to approach first, and they supply the sourced reason that track C req
 | 2 | Open key roles | Active Senior, Lead, Staff or founding engineering vacancies on the company's own careers page or ATS | High |
 | 3 | Headcount growth | 10-20% or more growth in LinkedIn headcount over the last 3-6 months | Medium |
 | 4 | Leadership changes | A new VP of Engineering, CTO, Head of Engineering or Head of People/Talent in the last 6 months | Medium |
-| 5 | Stack match | BuiltWith/Wappalyzer, GitHub or job text shows tools that master.yaml covers | Medium |
+| 5 | Stack match | BuiltWith/Wappalyzer, GitHub or job text shows tools that master.md covers | Medium |
 | 6 | Traffic or product momentum | Rising Similarweb trend, recent launches or app releases | Low |
 
 Rules for using them:

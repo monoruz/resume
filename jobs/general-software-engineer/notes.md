@@ -6,7 +6,7 @@ Not tailored to a posting. The target is a two-page resume that shows the widest
 
 The summary states the three things a reviewer can check: the Finestel execution path ($2M a month, eight exchanges), the Hamravesh cluster (100+ nodes, 40+ TB), and Dirichlet's constrained model output. Experience stays reverse-chronological. Overlaps are labeled (part-time, contract, concurrent freelance) so the timeline does not look like double full-time employment.
 
-Yarai figures that are still `verify: true` in `data/master.yaml` are not on the page. The inference platform, the LiteLLM gateway, and the GitOps path are rendered without those numbers.
+Yarai figures that are still `verify: true` in `data/master.md` are not on the page. The inference platform, the LiteLLM gateway, and the GitOps path are rendered without those numbers.
 
 ## Cut to make two pages
 
