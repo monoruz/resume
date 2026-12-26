@@ -1,6 +1,6 @@
 ---
 name: job-research
-description: Deep-research job and company discovery for mono against docs/job-search-criteria.md and data/master.yaml. Use when asked to find jobs, search for roles, research companies to apply to, or refresh the weekly job scan.
+description: Deep-research job and company discovery for mono against docs/job-search-criteria.md and data/master.md. Use when asked to find jobs, search for roles, research companies to apply to, or refresh the weekly job scan.
 ---
 
 # Job research
@@ -14,7 +14,7 @@ checked against the criteria before it is reported.
 | File | Governs |
 |---|---|
 | `docs/job-search-criteria.md` | Every constraint, label, ranking rule and output field. Re-read it at the start of each run; it overrides anything in this file. |
-| `data/master.yaml` | Technical experience. Fit explanations cite role ids and bullets from it. Never claim a skill that is not in it. |
+| `data/master.md` | Technical experience. Fit explanations cite role ids and bullets from it. Never claim a skill that is not in it. |
 | `docs/rules.md` | mono's standing rules: LinkedIn only through the signed-in Chrome extension, per-track fetch budget, Google Sheet updates and staging, application drafting. Read it every run. |
 | `docs/company-sources.md` | Where to find companies (funding, hiring, growth and tech sources), domain-based de-duplication, and the ranking signals used within the criteria's order. |
 
@@ -61,7 +61,7 @@ place of verified results.
      the vacancy itself (for example EU Blue Card, Dutch highly-skilled migrant, UK
      Skilled Worker, UAE employment visa). Generic "relocation support" does not count.
    - **C. Outreach companies.** Companies with a sourced reason to approach (expansion,
-     a documented technical need matching master.yaml, explicit contractor/crypto/B2B
+     a documented technical need matching master.md, explicit contractor/crypto/B2B
      policy, confirmed Iran-based engineers) but no qualifying recent vacancy. Find them
      through the funding, accelerator and growth sources in `docs/company-sources.md`,
      and rank them with its signals (new funding, open senior roles, headcount growth,

@@ -61,7 +61,7 @@ field, but no slang.
 ## Decided by mono (2026-10-25)
 
 - Name on the form: Mono Ruzi.
-- GitHub: github.com/monoruz (resume header and `master.yaml` updated).
+- GitHub: github.com/monoruz (resume header and `master.md` updated).
 - No optional remarks in the answers (the crypto-payment line was removed).
 - Never state job-search criteria (pay, payment route, sanctions, eligibility) in application text; now a rule in `CLAUDE.md`.
 

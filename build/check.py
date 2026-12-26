@@ -1,28 +1,17 @@
 #!/usr/bin/env python3
-"""Validate data/master.yaml. Run after every edit to the master file.
+"""Validate data/master.md. Run after every edit to the master file.
 
-PyYAML silently keeps the LAST of any duplicate mapping key, which can drop an
-entire role without raising. This loader rejects duplicates instead.
+The parser in build/master.py rejects duplicate headings and fields and any line
+it does not recognise, so a bad edit fails here instead of dropping a record.
 """
-import sys, yaml
+import sys
 
-PATH = sys.argv[1] if len(sys.argv) > 1 else 'data/master.yaml'
+import master
 
-class Strict(yaml.SafeLoader):
-    pass
-
-def no_dup(loader, node, deep=False):
-    out = {}
-    for k, v in node.value:
-        key = loader.construct_object(k, deep=deep)
-        if key in out:
-            raise ValueError(f"duplicate key {key!r} at line {k.start_mark.line + 1}")
-        out[key] = loader.construct_object(v, deep=deep)
-    return out
-
-Strict.add_constructor(yaml.resolver.BaseResolver.DEFAULT_MAPPING_TAG, no_dup)
-
-d = yaml.load(open(PATH), Strict)
+try:
+    d = master.load(sys.argv[1] if len(sys.argv) > 1 else master.PATH)
+except ValueError as e:
+    sys.exit(f"INVALID: {e}")
 problems, unverified, needs_metric = [], [], []
 
 for r in d.get('experience', []) + d.get('projects', []):

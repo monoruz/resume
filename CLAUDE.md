@@ -1,6 +1,6 @@
 # Resume Tailoring System
 
-A single-source-of-truth career database (`data/master.yaml`) that gets selected,
+A single-source-of-truth career database (`data/master.md`) that gets selected,
 reordered, and rewritten into a **2-page, ATS-safe PDF** tailored to a specific job
 description, on demand.
 
@@ -14,7 +14,7 @@ When the user pastes or links a job description and asks for a resume:
    - The *vocabulary* the company uses (e.g. "distributed systems" vs "microservices",
      "growth" vs "acquisition") — mirror their words where they describe the same work
    - Signals about seniority, team size, and what the role actually optimizes for
-2. **Select** from `data/master.yaml`: which roles, which bullets, which projects, which
+2. **Select** from `data/master.md`: which roles, which bullets, which projects, which
    skills. Ruthlessly cut what does not serve this JD. Two pages is a hard budget.
 3. **Rewrite** the selected bullets to lead with the JD's priorities (see Truth policy).
 4. **Render** to `jobs/<company>-<role>/` — see Output.
@@ -54,7 +54,7 @@ would land far harder with a figure, do **not** insert one. Instead add it to th
 > From what you've described (Redis caching layer on the hot path) a 40-70% reduction is
 > typical. What was the actual figure?
 
-The user answers, the answer goes into `master.yaml` as their claim, and every future
+The user answers, the answer goes into `master.md` as their claim, and every future
 resume reuses it. This is how the database gets stronger over time — treat it as a
 standing job, not a one-off.
 
@@ -63,9 +63,13 @@ that I won't, offer the truthful strongest alternative, and move on. Do not lect
 
 ## Data model
 
-`data/master.yaml` is the only source of career facts. Never write career content directly
+`data/master.md` is the only source of career facts. Never write career content directly
 into a rendered resume that is not in the master file — add it to the master first, then
 render. This keeps every resume consistent with every other one.
+
+Layout: `## section`, `### id` per role or project, `- key: value` fields, then `####` label
+headings over the bullets, each bullet followed by two-space-indented `- tags:`, `- impact:`
+and other field lines. Keep each value on one line. `> ` lines are notes the parser ignores.
 
 Key conventions:
 - Every role has **more bullets than any single resume will use** (aim for 6-10). The
@@ -84,9 +88,9 @@ Key conventions:
 - `open_questions:` at the bottom of the file tracks unresolved gaps. Work through the
   relevant ones before a tailored render rather than dumping all of them at once.
 
-When the user dumps new raw experience, normalize it into `master.yaml` yourself, then
+When the user dumps new raw experience, normalize it into `master.md` yourself, then
 show them a summary of what was added and ask about anything ambiguous. Don't make them
-write YAML.
+write the file format.
 
 ## Output
 
@@ -288,7 +292,7 @@ login wall that needs mono's own credentials, may stop a submission.
 
 Every run follows the **strict search-to-apply flow** (top of `docs/rules.md`): 1 search, 2 evaluate (back to 1 when the gate fails, at most 3 rounds),
 3 apply, 4 resolve each incomplete application by its blocker (sign up, captcha route,
-personal question from known facts, background question from `master.yaml` and
+personal question from known facts, background question from `master.md` and
 github.com/monoruz, otherwise the mono queue) and retry until every lead is final.
 **Never stop** (`docs/rules.md` stage 4): a run never ends its turn, pauses or
 waits for mono's reply while any lead or source is open. A step only mono can do (captcha,
@@ -313,7 +317,7 @@ is the truthful location (Tehran, Iran), stated plainly and without commentary.
 - Save the JD verbatim to `jd.md` (postings get taken down; you'll want it for interview prep)
 - Re-render the PDF after any HTML edit
 - Report the page count and any content that got cut to make the budget
-- Update `master.yaml` when the user supplies new facts or metrics mid-conversation
+- Update `master.md` when the user supplies new facts or metrics mid-conversation
 
 ## Things to ask about
 
@@ -325,7 +329,7 @@ is the truthful location (Tehran, Iran), stated plainly and without commentary.
 ## Files
 
 - `CLAUDE.md` — this file
-- `data/master.yaml` — the career database; everything flows from here
+- `data/master.md` — the career database; everything flows from here
 - `templates/base.html` — empty single-column template with density knobs in `<style>`
 - `templates/example.html` — the same template filled in, as a markup reference
 - `build/render.sh` — HTML → PDF via headless Chrome, reports page count
@@ -334,10 +338,10 @@ is the truthful location (Tehran, Iran), stated plainly and without commentary.
 - `templates/base-fa.html` — Persian/RTL template (Vazirmatn, bidi isolation, RTL layout)
 - `templates/_fonts-fa.css` — embedded Vazirmatn (Arabic + Latin)
 - `.github/workflows/resumes.yml` — CI: validate, render, gate on page count, release
-- `build/check.py` — validates `master.yaml`; **run it after every edit to that file**.
-  PyYAML silently keeps the last of any duplicate mapping key and will drop a whole role
-  without raising, so never trust a bare `safe_load` as proof the edit landed. The checker
-  also reports `verify: true` bullets and concurrent "Present" roles.
+- `build/master.py` — parser for `data/master.md`; its docstring defines the file layout
+- `build/check.py` — validates `master.md`; **run it after every edit to that file**.
+  It fails on duplicate headings or fields and on any line it cannot parse, and also
+  reports `verify: true` bullets and concurrent "Present" roles.
 - `docs/job-search-criteria.md` — the user's job-search constraints, verbatim (pay minimums,
   7-day freshness, US/Israel entity rule, Iran eligibility, payment routes, priority labels)
 - `docs/rules.md` — mono's standing rules and workflows: LinkedIn via the Chrome extension,
@@ -373,6 +377,6 @@ without a fallback font. Transliterate in rendered resumes — "یار" becomes 
 PDF shows empty boxes on the reviewer's screen and not on yours.
 
 **CI** (`.github/workflows/resumes.yml`) runs on every push to `main`: it validates
-`master.yaml`, renders every `jobs/*/resume.html` with `STRICT_PAGES=1`, uploads the PDFs
+`master.md`, renders every `jobs/*/resume.html` with `STRICT_PAGES=1`, uploads the PDFs
 as build artifacts, and republishes them to a rolling `latest` GitHub release. It renders
 only what is committed; it cannot tailor, because tailoring means reading a JD.
