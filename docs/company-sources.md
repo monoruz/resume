@@ -28,11 +28,102 @@ lists each company once under that domain.
 
 ## Sources
 
-- **Funding and companies:** Crunchbase, Dealroom, PitchBook, Tracxn, LatamList, Product Hunt, Y Combinator, Techstars, Seedstars
-- **Hiring entity:** national company registries
-- **Hiring:** company careers pages, ATS boards (Ashby, Greenhouse, Lever, Workable, Personio, Recruitee), LinkedIn, Wellfound, Welcome to the Jungle
-- **Discovery only (confirm on the company's own listing):** RemoteOK, We Work Remotely, [Exactly](https://exactly.ai)
-- **Growth and stack:** BuiltWith, Wappalyzer, Similarweb, GitHub, Google Play, App Store, company blogs and press
+Sources are listed by the job they do, best yield first within each table. **Access**
+says where the source can be read: `cloud` (fetch from a cloud run), `search` (WebSearch
+finds the item; open the original page to confirm), `Mac` (only in mono's Chrome through
+the extension). Moving, adding and dropping sources per run follows the yield rule in
+`job-scan/sources.md`.
+
+### 1. Funding and expansion signals (track C, ranking signal 1)
+
+| Source | Region | Access | How to use |
+|---|---|---|---|
+| [tech.eu](https://tech.eu) funding news | Europe | cloud | Highest-yield C source. Read the funding posts in the window; each is a dated signal |
+| [Sifted](https://sifted.eu) | Europe | cloud | Funding and hiring stories; the article date is the signal date |
+| [DealStreetAsia](https://www.dealstreetasia.com) | Asia | search | Headlines are open, articles are paywalled: take the company and date, confirm on the company's own announcement |
+| [DefiLlama raises](https://defillama.com/raises) | Crypto, global | cloud | Dated crypto rounds with amount and round type, newest first. Crypto employers are the likeliest to pay in crypto; the page gives no links, so find each company's domain and careers route by search |
+| [Webrazzi Yatırım](https://webrazzi.com/kategori/yatirim/) | Turkey | cloud | Turkish-language investment news; relative dates ("16 saat önce") are converted to the run date |
+| [The Recursive](https://www.therecursive.com) | CEE and SEE | cloud | The listing pages print no dates: open the article for the date before counting the signal |
+| [The Paypers](https://thepaypers.com), [Finextra](https://www.finextra.com) | Fintech, global | search | The cloud copy of Finextra is often stale; find the item by search and read the dated article |
+| [Wamda](https://www.wamda.com), [MENAbytes](https://www.menabytes.com) | Middle East | cloud | Gulf and wider MENA rounds |
+| [EU-Startups](https://www.eu-startups.com) | Europe | search | Search only; the site blocks long reads |
+| [e27](https://e27.co) | South-East Asia | cloud | Rounds and launches |
+| The Block, CoinDesk | Crypto | search | Large rounds only; DefiLlama covers the same rounds with dates in one list |
+| Crunchbase, Dealroom, PitchBook, Tracxn | Global | search | Paywalled: use only the public snippet or profile to find the round, then cite the company or investor announcement |
+
+### 2. VC portfolio job boards (tracks C and T)
+
+A portfolio company carries a funding signal by being on the board; the role and the
+careers route still come from the company's own page.
+
+| Board | Region | Access |
+|---|---|---|
+| [BECO Capital portfolio careers](https://careers.becocapital.com/jobs) | Gulf | cloud (Getro; the first page shows about 20 of the jobs, search by keyword with `?q=`) |
+| [Atomico portfolio careers](https://careers.atomico.com) | Europe | cloud (Getro) |
+| [Speedinvest](https://careers.speedinvest.com/jobs), [OneRagtime](https://www.oneragtime.com/job-board/), [Illuminate Financial](https://jobs.illuminatefinancial.com/jobs), [Archetype](https://talent.archetype.fund/jobs) | Europe, fintech, crypto | cloud |
+| Hub71 portfolio board (Getro) | Abu Dhabi | cloud |
+
+### 3. Company directories (new companies for track T and track C)
+
+| Directory | Region | Access | Note |
+|---|---|---|---|
+| [Remote in Tech](https://remoteintech.company) ([repo](https://github.com/remoteintech/remote-jobs)) | Global | cloud | About 900 remote-first companies, each with a region (Worldwide, Europe, Asia Pacific) and careers link. Take only `Worldwide` and `Europe` rows and still check the entity |
+| [Startup Estonia database](https://startupestonia.ee/startup-database) | Estonia | cloud | Estonian entities fit the Estonian invoicing route |
+| [EIF Armenia IT guide](https://itguide.eif.am/?id=-1) | Armenia | cloud | |
+| TechIsland members (Cyprus tech association, 270+ companies) | Cyprus | search | Cyprus is a relocation target; member news appears on Cyprus Mail and the association's own site |
+| [Astana Hub](https://astanahub.com/en/service/techpark/) | Kazakhstan | Mac | |
+| Hub71 cohort news | Abu Dhabi | search | |
+| [Antler](https://antler.co/portfolio), [YC](https://www.ycombinator.com/companies) | Global | cloud | YC: non-US HQs only |
+| [Seedtable](https://seedtable.com/startups-turkey), [StartupList EU](https://startup-list.eu) | Turkey, Europe | cloud | |
+
+### 4. Visa-sponsor registers (track B1 and T)
+
+Official lists of employers licensed to sponsor work visas. A company on the register has a
+named legal entity in that country, which also answers the entity check.
+
+| Register | Country | Access | Use |
+|---|---|---|---|
+| [Register of licensed sponsors: workers](https://www.gov.uk/government/publications/register-of-licensed-sponsors-workers) | UK | cloud | Search the current CSV preview for the company's legal name; "Skilled Worker" in the route column confirms sponsorship |
+| [IND public register of recognised sponsors](https://ind.nl/en/public-register-recognised-sponsors) | Netherlands | cloud | "Regular labour and highly skilled migrants" list; a listed employer can sponsor the highly skilled migrant permit |
+
+### 5. Entity registries (the entity check)
+
+Most leads that fail end as `unverified (entity)`. Check in this order: the posting, the
+company's imprint (Impressum), terms or privacy policy (the data controller is usually the
+contracting entity), then the national registry below, then OpenCorporates.
+
+| Country | Registry | Access |
+|---|---|---|
+| UK | [Companies House](https://find-and-update.company-information.service.gov.uk) | cloud |
+| Estonia | [e-Business Register](https://ariregister.rik.ee) | cloud |
+| Cyprus | [Registrar of Companies search](https://companies.gov.cy/en/company-lifecycle/search-for-company-information) | search |
+| Germany, Austria, Switzerland | [North Data](https://www.northdata.com) (from the Handelsregister) | cloud |
+| Netherlands | [KvK search](https://www.kvk.nl/en/search/) | search |
+| UAE (ADGM) | [ADGM public registers](https://www.adgm.com/public-registers) | cloud |
+| UAE (DIFC) | DIFC public register | search |
+| Any EU country | [e-Justice business registers index](https://e-justice.europa.eu/topics/registers-business-insolvency-land/business-registers-eu-countries/) | cloud |
+| Fallback | [OpenCorporates](https://opencorporates.com) | search |
+
+### 6. Hiring
+
+- **Company careers pages and ATS boards** (Ashby, Greenhouse, Lever, Workable, Personio,
+  Recruitee): read through the feeds listed in `job-scan/target-companies.md`.
+- **LinkedIn, Wellfound, Welcome to the Jungle:** Mac only.
+- **Discovery only (confirm on the company's own listing):** RemoteOK, We Work Remotely,
+  [Exactly](https://exactly.ai).
+
+### 7. Software agencies (track C, B2B subcontracting)
+
+Agency careers pages are the second-best C source after tech.eu. Use
+[TechBehemoths](https://techbehemoths.com/companies/armenia),
+[Clutch](https://clutch.co/ae/developers/python-django) and
+[The Manifest](https://themanifest.com/ae/software-development/python-django/companies),
+filtered to Python/Django agencies outside the US, Israel and Iran. The route is the
+agency's own published careers, jobs or contact email.
+
+### 8. Growth and stack
+
+BuiltWith, Wappalyzer, Similarweb, GitHub, Google Play, App Store, company blogs and press.
 
 ## Ranking
 
@@ -97,12 +188,10 @@ itself publishes. These remain out of scope:
 - harvesting personal email addresses or profiles (Apollo, Hunter, Dropcontact, PhantomBuster);
 - proxies or session tricks to get around a site's access controls.
 
-## Cold-outreach target sources
+## Cold-outreach routes
 
-For track C: companies that publish their own contact route (a jobs email, an
-open-application form, or a founder or team email on their own site).
-
-- **Email in the post:** [HN Who is hiring](https://hnhiring.com), company "open application" pages
-- **VC job boards:** [Speedinvest](https://careers.speedinvest.com/jobs), [OneRagtime](https://www.oneragtime.com/job-board/), [Illuminate Financial](https://jobs.illuminatefinancial.com/jobs), [Archetype](https://talent.archetype.fund/jobs)
-- **Startup directories:** [Antler](https://antler.co/portfolio), [YC](https://www.ycombinator.com/companies) (non-US HQs only), [Startup Estonia](https://startupestonia.ee/startup-database), [Seedtable](https://seedtable.com/startups-turkey), [EIF Armenia](https://itguide.eif.am/?id=-1), [Astana Hub](https://astanahub.com/en/service/techpark/) (Mac only), Hub71 cohort news, [StartupList EU](https://startup-list.eu), EU-Startups
-- **Agencies:** [TechBehemoths](https://techbehemoths.com/companies/armenia), [Clutch](https://clutch.co/ae/developers/python-django), [The Manifest](https://themanifest.com/ae/software-development/python-django/companies)
+For track C, a company qualifies only with a contact route it publishes itself: a jobs or
+careers email, an open-application form, or a team or founder email on its own site.
+[HN Who is hiring](https://hnhiring.com) posts that print a hiring email count as such a
+route. Funding signals come from sections 1 and 2; the companies themselves also come from
+sections 3 and 7.
