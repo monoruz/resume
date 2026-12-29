@@ -62,6 +62,13 @@ careers route still come from the company's own page.
 | [Atomico portfolio careers](https://careers.atomico.com) | Europe | cloud (Getro) |
 | [Speedinvest](https://careers.speedinvest.com/jobs), [OneRagtime](https://www.oneragtime.com/job-board/), [Illuminate Financial](https://jobs.illuminatefinancial.com/jobs), [Archetype](https://talent.archetype.fund/jobs) | Europe, fintech, crypto | cloud |
 | Hub71 portfolio board (Getro) | Abu Dhabi | cloud |
+| [Seedcamp talent board](https://talent.seedcamp.com/jobs) (about 1,300 jobs), [MMC](https://jobs.mmc.vc/jobs), [Octopus Ventures](https://talent.octopusventures.com/jobs) | Europe, UK | cloud (Getro) |
+
+**Reading a Getro board in full.** A cloud fetch shows only the first 15-20 jobs and cannot
+press "Load more". Run one `?q=` search per query group instead (`python`, `backend`,
+`devops`, `platform`, `data`, `machine learning`, `AI`). A search that returns fewer jobs
+than one page holds is complete; one that fills the page goes to the Mac Chrome step for
+"Load more". Log each `?q=` as its own query.
 
 ### 3. Company directories (new companies for track T and track C)
 
@@ -75,6 +82,7 @@ careers route still come from the company's own page.
 | Hub71 cohort news | Abu Dhabi | search | |
 | [Antler](https://antler.co/portfolio), [YC](https://www.ycombinator.com/companies) | Global | cloud | YC: non-US HQs only |
 | [Seedtable](https://seedtable.com/startups-turkey), [StartupList EU](https://startup-list.eu) | Turkey, Europe | cloud | |
+| [Django Software Foundation corporate members](https://www.djangoproject.com/foundation/corporate-members) | Global | cloud | About 40 companies that fund Django, each with a website: mostly Django agencies (Maykin, Software-Design, Jonas und der Wolf, KUWAITNET, DIGITALDRINK). A direct Python/Django fit for track C agency outreach and track T; skip the US members |
 
 ### 4. Visa-sponsor registers (track B1 and T)
 
@@ -85,6 +93,10 @@ named legal entity in that country, which also answers the entity check.
 |---|---|---|---|
 | [Register of licensed sponsors: workers](https://www.gov.uk/government/publications/register-of-licensed-sponsors-workers) | UK | cloud | Search the current CSV preview for the company's legal name; "Skilled Worker" in the route column confirms sponsorship |
 | [IND public register of recognised sponsors](https://ind.nl/en/public-register-recognised-sponsors) | Netherlands | cloud | "Regular labour and highly skilled migrants" list; a listed employer can sponsor the highly skilled migrant permit |
+
+Both registers are too large to read whole. Use them one company at a time: search for the
+company's legal name on the register (or by WebSearch restricted to the register's site),
+and record the matching row as the entity and sponsorship source.
 
 ### 5. Entity registries (the entity check)
 
@@ -105,6 +117,18 @@ contracting entity), then the national registry below, then OpenCorporates.
 | Fallback | [OpenCorporates](https://opencorporates.com) | search |
 
 ### 6. Hiring
+
+Vacancy sources that read in full from the cloud and name the employer on every listing:
+
+| Source | Track | Access | How to use |
+|---|---|---|---|
+| [Himalayas: jobs open to Iran](https://himalayas.app/jobs/countries/iran) | R1, R3 | cloud | Remote jobs whose location rules include Iran, newest first, about 150 pages of 20. The most direct pre-filter for mono's location; still read the posting's own eligibility text and check the entity. Read pages until listings leave the 7-day window |
+| [Solana ecosystem jobs](https://jobs.solana.com/jobs) | R2 | cloud (Getro: `?q=` per group) | About 400 jobs at Solana-ecosystem companies, each with company and location |
+| [TON jobs channel](https://t.me/s/tonhunt) | R2 | cloud | Public Telegram preview of jobs.ton.org (Wallet, Ston.fi, Getgems and others). Posts show the time but not the day: date each post from its jobs.ton.org listing, which is Mac only |
+| [staff.am software development](https://staff.am/am/jobs/software-development) | B2 (Armenia) | cloud | Armenia's main job board: about 20 live IT jobs, employer and date on each; some are remote |
+| [iJob.am IT channel](https://t.me/s/iJobAm_IT) | B2 (Armenia) | cloud | Armenian IT jobs with employer and deadline; each post links its ijob.am listing |
+
+Other hiring sources:
 
 - **Company careers pages and ATS boards** (Ashby, Greenhouse, Lever, Workable, Personio,
   Recruitee): read through the feeds listed in `job-scan/target-companies.md`.
