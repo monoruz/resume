@@ -2,7 +2,7 @@
 
 > MASTER CAREER DATABASE 
 >
-> Metrics must not be real and user-confirmed. guess a figure into this file if it does not exist.
+> Metrics are real and user-confirmed. Never guess a figure into this file; record a missing number in `needs_metric:`.
 >
 > Field notes:
 >
